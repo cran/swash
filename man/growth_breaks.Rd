@@ -45,6 +45,11 @@ where breakpoints are identified using the Bai-Perron algorithm (Bai & Perron 20
 See \code{\link{breaks_growth}} for further details of the estimation.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/breakpoints.html}{Detecting breakpoints in time series page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{growthmodels-class}}
 }

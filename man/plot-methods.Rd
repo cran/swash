@@ -6,6 +6,7 @@
 \alias{plot,sbm_ci,ANY-method}
 \alias{plot,loggrowth,ANY-method}
 \alias{plot,expgrowth,ANY-method}
+\alias{plot,gengrowth,ANY-method}
 \alias{plot,countries,ANY-method}
 \alias{plot,breaksgrowth,ANY-method}
 \alias{plot,hawkes,ANY-method}
@@ -15,7 +16,7 @@
 \description{
 Methods for function \code{plot} for different S4 classes: 
 \code{infpan}, \code{sbm}, \code{sbm_ci}, \code{nbmatrix}, \code{loggrowth}, \code{expgrowth}, 
-\code{hawkes}, and \code{breaksgrowth}.
+\code{gengrowth}, \code{hawkes}, and \code{breaksgrowth}.
 }
 
 \section{Methods}{
@@ -142,7 +143,7 @@ Methods for function \code{plot} for different S4 classes:
 
 \item{\code{signature(x = "expgrowth")}}{
   \code{plot.expgrowth(x, y, ...)}:
-  Plots the results of the exponentai growth model, including:
+  Plots the results of the exponential growth model, including:
   \itemize{
     \item Observed values
     \item Predicted values
@@ -156,6 +157,24 @@ Methods for function \code{plot} for different S4 classes:
   }
 
   \strong{Details}: This method is useful for visualizing the observed and predicted growth patterns in the initial phase of an epidemic or similar phenomena modeled by exponential growth.
+}
+
+\item{\code{signature(x = "gengrowth")}}{
+  \code{plot.gengrowth(x, y, ...)}:
+  Plots the results of the generalized growth model, including:
+  \itemize{
+    \item Observed values
+    \item Predicted values
+  }
+
+  \strong{Arguments}:
+  \itemize{
+    \item \code{x}: An object of class \code{gengrowth} containing the data for the generalized growth model.
+    \item \code{y}: Optional argument for additional customization of the plot (e.g., color, labels).
+    \item \code{...}: Additional arguments for graphical parameters.
+  }
+
+  \strong{Details}: This method is useful for visualizing the observed and predicted growth patterns in the initial phase of an epidemic or similar phenomena modeled by the generalized growth model.
 }
 
 \item{\code{signature(x = "hawkes")}}{

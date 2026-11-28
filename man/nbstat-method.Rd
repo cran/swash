@@ -25,6 +25,11 @@ If \code{func} is set to NULL, \code{nbstat} is used to specify the data column 
 }
 }}
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/neighborhood-matrix.html}{Neighborhood matrix and spatial weights page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }

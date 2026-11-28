@@ -42,6 +42,11 @@ Objects can be created by the function \code{swash_backwash} and the \code{infpa
 	 }
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/swash-backwash.html}{Swash-Backwash Model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }

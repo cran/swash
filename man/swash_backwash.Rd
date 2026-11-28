@@ -48,7 +48,7 @@ swash_backwash(
 The function performs the analysis of the input panel data with \eqn{N} regions and \eqn{T} time points using the Swash-Backwash Model. 
 The user must state panel data with daily infections.
 
-The Swash-Backwash Model (SBM) for the Single Epidemic Wave is the spatial equivalent of the classic epidemiological SIR (Susceptible-Infected-Recovered) model. 
+The Swash-Backwash Model of the Single Epidemic Wave (in short: SBM) is the spatial equivalent of the classic epidemiological SIR (Susceptible-Infected-Recovered) model. 
 It was developed by Cliff and Haggett (2006) to model the velocity of spread of infectious diseases across space. 
 Current applications can be found, for example, in Smallman-Raynor et al. (2022a,b). 
 The function  \code{swash_backwash()} enables the calculation of the Swash-Backwash Model for user-supplied panel data on regional infections. 
@@ -59,7 +59,12 @@ which allows the estimation of mean differences of a user-specified model parame
 This makes it possible to check whether the spatial spread velocity of a communicable disease is significantly different in one country than in another country; 
 the result is an object of class \code{countries}. 
 
-To calculate the SBM model based on an \code{infpan} object, use the corresponding method \code{swash(infpan)}.
+To calculate the SBM based on an \code{infpan} object, use the corresponding method \code{swash(infpan)}.
+}
+
+\note{
+  See the \href{https://geowieland.github.io/swash_official/swash-backwash.html}{Swash-Backwash Model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
 }
 
 \value{
@@ -67,11 +72,17 @@ object of class \code{\link{sbm-class}}
 }
 
 \references{
-Cliff AD, Haggett P (2006) A swash-backwash model of the single epidemic wave. \emph{Journal of Geographical Systems} 8(3), 227-252. \doi{https://doi.org/10.1007/s10109-006-0027-8}
+Cliff AD, Haggett P (2006) 
+A swash-backwash model of the single epidemic wave. 
+\emph{Journal of Geographical Systems} 8(3), 227-252. \doi{https://doi.org/10.1007/s10109-006-0027-8}
 
-Smallman-Raynor MR, Cliff AD, Stickler PJ (2022) Meningococcal Meningitis and Coal Mining in Provincial England: Geographical Perspectives on a Major Epidemic, 1929–33. \emph{Geographical Analysis} 54, 197–216. \doi{https://doi.org/10.1111/gean.12272}
+Smallman-Raynor MR, Cliff AD, Stickler PJ (2022) 
+Meningococcal Meningitis and Coal Mining in Provincial England: Geographical Perspectives on a Major Epidemic, 1929–33. 
+\emph{Geographical Analysis} 54, 197–216. \doi{https://doi.org/10.1111/gean.12272}
 
-Smallman-Raynor MR, Cliff AD, The COVID-19 Genomics UK (COG-UK) Consortium (2022) Spatial growth rate of emerging SARS-CoV-2 lineages in England, September 2020–December 2021. \emph{Epidemiology and Infection} 150, e145. \doi{https://doi.org/10.1017/S0950268822001285}.
+Smallman-Raynor MR, Cliff AD, The COVID-19 Genomics UK (COG-UK) Consortium (2022) 
+Spatial growth rate of emerging SARS-CoV-2 lineages in England, September 2020–December 2021. 
+\emph{Epidemiology and Infection} 150, e145. \doi{https://doi.org/10.1017/S0950268822001285}.
 }
 
 \author{

@@ -34,6 +34,11 @@ Objects can be created by the function \code{exponential_growth}.
 	 }
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/exponential-growth.html}{Exponential growth model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }

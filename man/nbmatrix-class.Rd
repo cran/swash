@@ -37,6 +37,7 @@ Objects may be created by the function \code{nbmatrix}.
     \item{\code{moran}}{Object of class \code{"list"}: Results of the Global Moran's I calculation (estimate, expected value, etc.) }
     \item{\code{getisord}}{Object of class \code{"list"}: Results of the Global Getis-Ord calculation (estimate, expected value, etc.) }
     \item{\code{gstar}}{Object of class \code{"list"}: Results of the Local Gi* calculation (\code{data.frame} with estimates and expected values etc., analysis configuration) }
+    \item{\code{local_moran}}{Object of class \code{"list"}: Results of the Local Moran's I calculation (\code{data.frame} with estimates and expected values etc., analysis configuration) }
     \item{\code{data_col}}{Object of class \code{"character"}: Column name which represents the analysis data for nbstat, Moran's I, etc. }
     \item{\code{config}}{Object of class \code{"list"}: Configuration details with respect to zero policy of the neighborhood matrix etc. }
     \item{\code{timestamp}}{Object of class \code{"list"}: Time stamps of any update of the instance }
@@ -49,11 +50,17 @@ Objects may be created by the function \code{nbmatrix}.
     \item{moran}{\code{signature(object = "nbmatrix")}: Calculates the Global Moran's I statistic for the neighborhood matrix }
     \item{getisord}{\code{signature(object = "nbmatrix")}: Calculates the Global Getis-Ord statistic for the neighborhood matrix }
     \item{gstar}{\code{signature(object = "nbmatrix")}: Calculates the Local Getis-Ord Gi* statistic for the neighborhood matrix }
+    \item{moran_local}{\code{signature(object = "nbmatrix")}: Calculates the Local Moran's I statistic for the neighborhood matrix }
     \item{plot}{\code{signature(x = "nbmatrix")}: Plots the results of the calculation (Neighborhood statistic or Local Getis-Ord Gi*) }
     \item{print}{\code{signature(x = "nbmatrix")}: Prints an \code{nbmatrix} object; use \code{summary(nbmatrix)} for results }
     \item{show}{\code{signature(object = "nbmatrix")}: Prints an \code{nbmatrix} object; use \code{summary(nbmatrix)} for results }
     \item{summary}{\code{signature(object = "nbmatrix")}: Prints a summary of \code{nbmatrix} objects (results of the spatial statistics calculation) }
 	 }
+}
+
+\note{
+  See the \href{https://geowieland.github.io/swash_official/neighborhood-matrix.html}{Neighborhood matrix and spatial weights page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
 }
 
 \author{

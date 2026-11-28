@@ -46,6 +46,11 @@ Wieland T (2020) A phenomenological approach to assessing the effectiveness of C
 Zeileis C, Kleiber W, Krämer K, Hornik, K (2003) Testing and dating of structural changes in practice. \emph{Computational Statistics & Data Analysis} 44(1-2), 109-123. \doi{https://doi.org/10.1016/S0167-9473(03)00030-6}
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/breakpoints.html}{Detecting breakpoints in time series page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \examples{
 showClass("breaksgrowth")
 }

@@ -56,6 +56,11 @@ Set \code{overwrite} to TRUE, if an existing column should be overwritten.
 The method uses the function \code{rollmean} from the \code{zoo} package (see the corresponding documentation).
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/data-manipulation.html}{Data manipulation page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 \code{infpan} object including column with rolling means in the infections panel data
 }

@@ -21,6 +21,11 @@ See \code{\link{swash_backwash}} for further details of the model analysis.
 }
 }}
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/swash-backwash.html}{Swash-Backwash Model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }

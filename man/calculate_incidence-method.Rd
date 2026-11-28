@@ -25,7 +25,14 @@ If \code{col_name} is \code{NULL}, the column is defined as "<Column name of cas
 Set \code{overwrite} to TRUE, if an existing column should be overwritten.
 }
 }}
+
+\note{
+  See the \href{https://geowieland.github.io/swash_official/infections-indicators.html}{Indicators of infections over time page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }
+
 \keyword{methods}

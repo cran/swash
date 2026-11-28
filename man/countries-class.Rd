@@ -34,10 +34,18 @@ Objects can be created by the function \code{compare_countries(sbm1, sbm2)}.
     \item{summary}{\code{signature(object = "countries")}: Prints a summary of a \code{countries} object (results of the two-country comparison) }
 	 }
 }
+
+\note{
+  See the \href{https://geowieland.github.io/swash_official/swash-backwash.html}{Swash-Backwash Model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }
+
 \examples{
 showClass("countries")
 }
+
 \keyword{classes}

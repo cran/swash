@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     2.2.1
-# Last update: 2026-10-31 10:02
+# Version:     2.2.2
+# Last update: 2026-11-28 13:28
 # Copyright (c) 2025-2026 Thomas Wieland
 #-------------------------------------------------------------------------------
 
@@ -42,6 +42,14 @@ infpan_CH <- load_infections_paneldata(
 
 is(infpan_CH)
 # "infpan"
+
+infpan_CH <-
+  impute_missing_values(
+    infpan_CH,
+    verbose = TRUE
+    )
+# Imputing missing values
+# (Note that there are no missing values in this data --> Warning)
 
 plot(
   infpan_CH,
@@ -124,6 +132,16 @@ CH_covidwave1_initialgrowth_3weeks <-
 CH_covidwave1_initialgrowth_3weeks
 summary(CH_covidwave1_initialgrowth_3weeks)
 # Exponential models for infpan object CH_covidwave1 
+# initial growth in the first 3 weeks
+
+CH_covidwave1_initialgrowth_generalized_3weeks <- 
+  growth_initial_generalized(
+    infpan_CH,
+    time_units = 21
+  )
+CH_covidwave1_initialgrowth_generalized_3weeks
+summary(CH_covidwave1_initialgrowth_generalized_3weeks)
+# Generalized growth models for infpan object CH_covidwave1 
 # initial growth in the first 3 weeks
 
 
@@ -296,6 +314,19 @@ expgrowth_ZH@GrowthModel_NLS$exp_gr
 # Doubling rate (NLS fit)
 
 
+gengrowth_ZH <- generalized_growth (
+  y = COVID19Cases_ZH$entries[1:28], 
+  t = COVID19Cases_ZH$datum[1:28] 
+)
+# Generalized growth model for the first 4 weeks
+
+summary(gengrowth_ZH)
+# Summary of generalized growth model
+
+plot(gengrowth_ZH)
+# Plot of generalized growth model
+
+
 data(RKI_Corona_counties)
 # German counties (Source: Robert Koch Institute)
 
@@ -358,9 +389,6 @@ Corona_SpatialStatistics <- gstar(
 )
 # Calculating Local Getis-Ord Gi*
 
-summary(Corona_SpatialStatistics)
-# Summary of nbmatrix object
-
 plot(
   Corona_SpatialStatistics,
   statistic = "gstar",
@@ -368,6 +396,16 @@ plot(
   main = "Hotspot high vs. low",
   pal = c("blue", "red")
   )
+# Plot of Local Gi* values
+
+Corona_SpatialStatistics <- moran_local(
+  Corona_SpatialStatistics,
+  verbose = TRUE
+)
+# Calculating Local Moran's I
+
+summary(Corona_SpatialStatistics)
+# Summary of nbmatrix object
 
 
 data(did_fatalities_splm_coef)

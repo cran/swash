@@ -35,9 +35,9 @@ From an \code{infpan} object, the user may utilize the following built-in analys
     \item{\emph{Swash-Backwash Model of the Single Epidemic Wave}, including further analysis towards bootstrap-based inference and country comparison as well as visualization}
     \item{\emph{Growth Analysis} with \emph{logistic} and \emph{exponential growth models} for cumulative or new (e.g., daily, weekly) infections, 
     including visualization}
-    \item{\emph{Hawkes process} models for new infection cases (e.g., daily, weekly), including visualization}
     \item{\emph{Breakpoints analysis} using the \emph{Bai-Perron algorithm} implemented in \code{strucchange::breakpoints}, 
     including visualization}
+    \item{\emph{Hawkes process} models for new infection cases (e.g., daily, weekly), including visualization}
     \item{Spatial statistics for the identification of clusters/hotspots, such as \emph{Moran's I} and \emph{Getis-Ord}, 
     implemented in \code{spdep} and \code{sfdep}}
     \item{Calculation of further epidemic indicators from the infections panel data such as the \emph{effective reproduction number}}
@@ -96,6 +96,11 @@ The \code{plot_coef_ci()} function allows regression model results (estimates an
 The package includes example data from the COVID-19 pandemic.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for descriptions
+  of the included analysis functions.
+}
+
 \author{
 Thomas Wieland
 }
@@ -134,10 +139,11 @@ Pell B, Kuang Y, Viboud C, Chowell G (2018)
 Using phenomenological models for forecasting the 2015 ebola challenge. 
 \emph{Epidemics} 22, 62–70. \doi{https://doi.org/10.1016/j.epidem.2016.11.002}
 
-Rizoiu MA, Mishra S, Kong Q, Carman M, Xie L. (2018) SIR-Hawkes: Linking Epidemic Models and Hawkes
+Rizoiu MA, Mishra S, Kong Q, Carman M, Xie L. (2018) 
+SIR-Hawkes: Linking Epidemic Models and Hawkes
 Processes to Model Diffusions in Finite Populations. In: \emph{Proceedings of the 2018 World Wide Web Conference. 
-WWW’18}. Republic and Canton of Geneva, CHE: International World Wide Web Conferences
-Steering Committee, p. 419–428. \doi{https://doi.org/10.1145/3178876.3186108}
+WWW'18}. Republic and Canton of Geneva, CHE: International World Wide Web Conferences
+Steering Committee, p. 419-428. \doi{https://doi.org/10.1145/3178876.3186108}
 
 Rotejanaprasert C, Chinpong K, Lawson AB, Chienwichai P, Maude RJ (2024)
 Evaluation and comparison of spatial cluster detection methods for improved decision making of disease surveillance: 
@@ -175,6 +181,10 @@ Assessing the effectiveness of non-pharmaceutical interventions in the SARS-CoV-
 Zeileis C, Kleiber W, Krämer K, Hornik K (2003) Testing and dating of structural changes in practice. 
 \emph{Computational Statistics & Data Analysis} 44(1-2), 109-123. 
 \doi{https://doi.org/10.1016/S0167-9473(03)00030-6}
+
+Unwin HJT, Routledge I, Flaxman S, Rizoiu M-A, Lai S, Cohen J, Weiss DJ, Mishra S, Bhatt S (2021) 
+Using Hawkes Processes to model imported and local malaria cases in near-elimination settings. 
+\emph{PLoS Computational Biology} 17(4), e1008830. \doi{https://doi.org/10.1371/journal.pcbi.1008830}
 }
 
 \keyword{package}

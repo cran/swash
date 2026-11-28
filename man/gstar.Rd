@@ -45,6 +45,11 @@ This function internally uses \code{sfdep::local_gstar_perm.test} for calculatio
 The results are written in the \code{nbmatrix} instance and displayed in the summary.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/autocorrelation-cluster.html}{Statistics for spatial autocorrelation and clusters page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{nbmatrix-class}}
 }
@@ -53,14 +58,16 @@ object of class \code{\link{nbmatrix-class}}
 Cliff AD, Ord JK (1981) Spatial Processes: Models & Applications. 
 \url{https://archive.org/details/spatialprocesses0000clif}
 
-GeoDa Center (2026) GeoDa. An Introduction to Spatial Data Science. 
-\url{https://geodacenter.github.io/}
-
 Getis A, Ord JK (1992). The analysis of spatial association by use of distance statistics. 
 \emph{Geographical Analysis} 24 (3), 189–206. \doi{https://doi.org/10.1111/j.1538-4632.1992.tb00261.x}
 
 Ord JK, Getis A (1995) Local Spatial Autocorrelation Statistics: Distributional Issues and an Application. 
 \emph{Geographical Analysis} 27, 286-306. \doi{https://doi.org/10.1111/j.1538-4632.1995.tb00912.x}
+
+Rotejanaprasert C, Chinpong K, Lawson AB, Chienwichai P, Maude RJ (2024)
+Evaluation and comparison of spatial cluster detection methods for improved decision making of disease surveillance: 
+a case study of national dengue surveillance in Thailand. 
+\emph{BMC Medical Research Methodology} 24, 14. \doi{https://doi.org/10.1186/s12874-023-02135-9}
 }
 
 \author{
@@ -68,7 +75,7 @@ Thomas Wieland
 }
 
 \seealso{
-\code{\link{nbmatrix}}, \code{\link{getisord}}, \code{\link{nbstat}}, \code{\link{moran}}
+\code{\link{nbmatrix}}, \code{\link{getisord}}, \code{\link{nbstat}}, \code{\link{moran}}, \code{\link{moran_local}}
 }
 
 \examples{

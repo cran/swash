@@ -28,6 +28,10 @@ Prints a summary of a \code{loggrowth} object built with the function \code{\lin
 Prints a summary of a \code{expgrowth} object built with the function \code{\link{exponential_growth}}
 }
 
+\item{\code{signature(object = "gengrowth")}}{
+Prints a summary of a \code{gengrowth} object built with the function \code{\link{generalized_growth}}
+}
+
 \item{\code{signature(object = "hawkes")}}{
 Prints a summary of a \code{hawkes} object built with the function \code{\link{hawkes_growth}}
 }

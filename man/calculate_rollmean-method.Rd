@@ -26,6 +26,11 @@ The method uses the function \code{rollmean} from the \code{zoo} package (see th
 }
 }}
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/data-manipulation.html}{Data manipulation page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }

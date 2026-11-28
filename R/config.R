@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.0.3
-# Last update: 2026-11-01 10:01
+# Version:     1.0.4
+# Last update: 2026-11-28 13:28
 # Copyright (c) 2025-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -21,7 +21,7 @@ library(lubridate)
 
 # Package name and version:
 package_name <- "swash"
-swash_package_version <- "3.0.3"
+swash_package_version <- "3.1.0"
 package_title <- "swash: Health Geography Toolbox for Model-Based Analysis of Infections Panel Data"
 
 # Class description texts:
@@ -59,6 +59,7 @@ model_descriptions <-
     "sbm" = "Swash-Backwash Model of the Single Epidemic Wave",
     "loggrowth" = "Logistic Growth Model",
     "expgrowth" = "Exponential Growth Model",
+    "gengrowth" = "Generalized Growth Model",
     "hawkes" = "Hawkes Process",
     "breaksgrowth" = "Time Series Model with Breakpoints"
   )
@@ -68,9 +69,10 @@ spatial_statistics_descriptions <-
   list(
     "nbstat" = "Statistic of all neighboring regions",
     "nbcount" = "Number of neighboring regions",
-    "moran" = "Global Moran's I",
-    "getisord" = "Global Getis-Ord",
-    "gstar" = "Local Getis-Ord Gi*"
+    "moran" = "Global Moran's I statistic",
+    "getisord" = "Global Getis-Ord statistic",
+    "gstar" = "Local Getis-Ord Gi* statistic",
+    "local_moran" = "Local Moran's I Statistic"
   )
 
 # Descriptions mapping of columns in result data frame of function sfdep::local_gstar_perm
@@ -86,4 +88,19 @@ gstar_df_colnames <-
     "p_folded_sim" = "p folded sim.",
     "skewness" = "Skewness",
     "kurtosis" = "Kurtosis"
+  )
+
+# Descriptions mapping of columns in result data frame of function sfdep::local_moran
+local_moran_df_colnames <-
+  c(
+    "ii" = "Local I",
+    "eii" = "Expected",
+    "var_ii" = "Variance",
+    "z_ii" = "Z value",
+    "p_ii" = "p",
+    "p_ii_sim" = "p sim.",
+    "p_folded_sim" = "p folded sim.",
+    "skewness" = "Skewness",
+    "kurtosis" = "Kurtosis",
+    "mean" = "Mean"
   )

@@ -5,6 +5,7 @@ export(
   "breaks_growth",
   "compare_countries",
   "exponential_growth",
+  "generalized_growth",
   "hawkes_growth",
   "hist_ci", 
   "is_balanced",
@@ -27,7 +28,9 @@ exportMethods(
   "confint",
   "getisord",
   "gstar",
+  "impute_missing_values",
   "moran",
+  "moran_local",
   "nbstat",
   "plot",
   "plot_map",
@@ -39,12 +42,14 @@ exportMethods(
   "growth_breaks",
   "growth_hawkes",
   "growth_initial",
+  "growth_initial_generalized",
   "timestamps"
 )
 exportClasses(
   "breaksgrowth",
   "countries",
   "expgrowth",
+  "gengrowth",
   "growthmodels",
   "hawkes",
   "nbmatrix",

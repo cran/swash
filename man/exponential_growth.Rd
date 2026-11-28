@@ -6,7 +6,7 @@
 Exponential Growth Model for Epidemic Data
 }
 \description{
-Estimation of exponential growth models from daily infections data
+Estimation of exponential growth models from new infections data
 }
 \usage{
 exponential_growth(
@@ -58,10 +58,14 @@ See Rawlings et al. (1998) for the basics of intrinsically linear models such as
 See Wieland (2020) for the documentation of the fitting procedure applied in this function.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/exponential-growth.html}{Exponential growth model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{expgrowth-class}}
 }
-
 
 \references{
 Bonifazi G, Lista L, Menasce D, Mezzetto M, Pedrini D, Spighi R, Zoccoli A (2021) 

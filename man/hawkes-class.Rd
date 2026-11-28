@@ -24,7 +24,7 @@ Objects can be created by the function \code{hawkes_growth}.
   \item{\code{mu}:}{Object of class \code{numeric} Estimated \eqn{\mu} parameter (background rate)}
   \item{\code{alpha}:}{Object of class \code{numeric} Estimated \eqn{\alpha} parameter (excitation parameter)}
   \item{\code{beta}:}{Object of class \code{numeric} Estimated \eqn{\beta} parameter (decay)}
-  \item{\code{br}:}{Object of class \code{numeric} Estimated breaking ratio (\eqn{\alpha}/\eqn{\beta})}
+  \item{\code{br}:}{Object of class \code{numeric} Estimated branching ratio (\eqn{\alpha}/\eqn{\beta})}
   \item{\code{y_pred}:}{Object of class \code{numeric} Predicted values of y}
   \item{\code{fit_metrics}:}{Object of class \code{list} Fit metrics for model, output from built-in function \code{fit_metrics}}
   \item{\code{config}:}{Object of class \code{list} Model fit configurations}
@@ -44,10 +44,23 @@ Thomas Wieland
 }
 
 \references{
-Rizoiu MA, Mishra S, Kong Q, Carman M, Xie L. (2018) SIR-Hawkes: Linking Epidemic Models and Hawkes
+Hardiman SJ, Bouchaud J (2014) 
+Branching-ratio approximation for the self-exciting Hawkes process.
+\emph{Physical Review E} 90, 062807. \doi{https://doi.org/10.1103/PhysRevE.90.062807}
+
+Hawkes AG (1971)
+Spectra of some self-exciting and mutually exciting point processes.
+\emph{Biometrika} 58(1), 83-90. \doi{https://doi.org/10.2307/2334319}
+
+Rizoiu MA, Mishra S, Kong Q, Carman M, Xie L. (2018) 
+SIR-Hawkes: Linking Epidemic Models and Hawkes
 Processes to Model Diffusions in Finite Populations. In: \emph{Proceedings of the 2018 World Wide Web Conference. 
-WWW’18}. Republic and Canton of Geneva, CHE: International World Wide Web Conferences
-Steering Committee, p. 419–428. \doi{https://doi.org/10.1145/3178876.3186108}
+WWW'18}. Republic and Canton of Geneva, CHE: International World Wide Web Conferences
+Steering Committee, p. 419-428. \doi{https://doi.org/10.1145/3178876.3186108}
+
+Unwin HJT, Routledge I, Flaxman S, Rizoiu M-A, Lai S, Cohen J, Weiss DJ, Mishra S, Bhatt S (2021) 
+Using Hawkes Processes to model imported and local malaria cases in near-elimination settings. 
+\emph{PLoS Computational Biology} 17(4), e1008830. \doi{https://doi.org/10.1371/journal.pcbi.1008830}
 }
 
 \examples{

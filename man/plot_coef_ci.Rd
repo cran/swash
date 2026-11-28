@@ -28,7 +28,8 @@ plot_coef_ci(
   pch = 15,
   cex = 2,
   lwd = 5,
-  y.cex = 0.8
+  y.cex = 0.8,
+  x.cex = 1
   )
 }
 
@@ -89,6 +90,9 @@ plot_coef_ci(
 }
    \item{y.cex}{
      Font size of y axis
+}
+   \item{x.cex}{
+     Font size of x axis
 }
 }
 

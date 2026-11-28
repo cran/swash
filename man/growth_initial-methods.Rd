@@ -16,6 +16,11 @@ and control OLS/NLS estimation with arguments \code{nls}, \code{nls_start}, and 
 }
 }}
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/exponential-growth.html}{Exponential growth model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }

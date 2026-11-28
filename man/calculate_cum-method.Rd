@@ -21,6 +21,11 @@ The method uses the function \code{cumsum} from the \code{base} package (see the
 }
 }}
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/infections-indicators.html}{Indicators of infections over time page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \author{
 Thomas Wieland
 }

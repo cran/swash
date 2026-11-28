@@ -53,14 +53,27 @@ If \code{col_name} is \code{NULL}, the column is defined as "<Column name of cas
 Set \code{overwrite} to TRUE, if an existing column should be overwritten.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/infections-indicators.html}{Indicators of infections over time page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 \code{infpan} object including column with incidence values in the infections panel data
 }
 
 \references{
-an der Heiden M, Hamouda O (2020) Schätzung der aktuellen Entwicklung der SARS-CoV-2-Epidemie in Deutschland - Nowcasting. \emph{Epidemiologisches Bulletin} 17, 10-15. \doi{https://doi.org/10.25646/6692}
+an der Heiden M, Hamouda O (2020) 
+Schätzung der aktuellen Entwicklung der SARS-CoV-2-Epidemie in Deutschland - Nowcasting. 
+\emph{Epidemiologisches Bulletin} 17, 10-15. \doi{https://doi.org/10.25646/6692}
 
-Wieland T (2020) Flatten the Curve! Modeling SARS-CoV-2/COVID-19 Growth in Germany at the County Level. \emph{REGION} 7(2), 43–83. \doi{https://doi.org/10.18335/region.v7i2.324}
+Porta M (2008) 
+\emph{A Dictionary of Epidemiology}. Fifth Edition. 
+Oxford: Oxford University Press.
+
+Wieland T (2020) 
+Flatten the Curve! Modeling SARS-CoV-2/COVID-19 Growth in Germany at the County Level. 
+\emph{REGION} 7(2), 43–83. \doi{https://doi.org/10.18335/region.v7i2.324}
 }
 
 \author{

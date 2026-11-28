@@ -32,6 +32,10 @@ Prints a \code{loggrowth} object; use \code{summary(loggrowth)} for results
 Prints an \code{expgrowth} object; use \code{summary(expgrowth)} for results
 }
 
+\item{\code{signature(x = "gengrowth")}}{
+Prints an \code{gengrowth} object; use \code{summary(gengrowth)} for results
+}
+
 \item{\code{signature(x = "hawkes")}}{
 Prints a \code{hawkes} object; use \code{summary(hawkes)} for results
 }

@@ -1,3 +1,20 @@
+# swash 3.1.0
+
+## New features
+- Generalized growth model is now available as stand-alone function `generalized_growth()` and `infpan` method `growth_initial_generalized(infpan)`
+- New `infpan` method `impute_missing_values(infpan)` for imputing missing values within infections panel data
+- New `nbmatrix` method `moran_local(nbmatrix)` for the calculation of the Local Moran's I statistic
+
+## Bugfixes
+- Fixed bugs with respect to edge cases in the `metrics()` function
+- Fixed some terminology issues in the `growthmodels` functions
+- More comprehensive check for numeric format during internal validation of time-series data
+
+## Other
+- Added [methodological handbook](https://geowieland.github.io/swash_official/) which documents the background of the main methods in the `swash` package
+- Corrections and extensions in the reference manual
+
+
 # swash 3.0.3
 
 ## Bugfixes
@@ -47,10 +64,9 @@
 - Rearrangement of the code in modules for better readability and easier maintaining
 
 ## New features
-- Spatial statistics based on neighborhood matrix: Global Getis-Ord, Global Moran's I,
-- Local Getis-Ord Gi*, with all of them being methods of class `nbmatrix`
+- Spatial statistics based on neighborhood matrix: Global Getis-Ord, Global Moran's I,Local Getis-Ord Gi*, with all of them being methods of class `nbmatrix`
 - Plotting a map from an `nbmatrix` object
-- Importing geodata (sf) in `infpan` objects
+- Importing geodata  (sf) in `infpan` objects
 - Plotting maps of attributes in an `infpan` object with method `plot_map()`
 
 ## Bugfixes
@@ -107,7 +123,7 @@
 # swash 1.3.2
 
 ## New features
-- New option `verbose` in time-consuming calculation functions.
+- New option `verbose` in time-consuming calculation functions
 
 ## Bugfixes
-- Deprecation warnings with respect to version >=2.0.0.
+- Deprecation warnings with respect to version >=2.0.0

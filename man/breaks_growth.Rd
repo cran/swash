@@ -59,6 +59,11 @@ where breakpoints are identified using the Bai-Perron algorithm (Bai & Perron 20
 See Wieland (2020) for an empirical application on COVID-19 cases.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/breakpoints.html}{Detecting breakpoints in time series page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{breaksgrowth-class}}
 }

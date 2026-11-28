@@ -13,7 +13,7 @@ Calculation of fit metrics for observed and expected numeric variables
 metrics(
   observed,
   expected,
-  plot = TRUE,
+  plots = TRUE,
   plot.main = "Observed vs. expected",
   xlab = "Observed",
   ylab = "Expected",
@@ -33,7 +33,7 @@ metrics(
   \item{expected}{
      Numeric vector of expected or predicted values.
   }
-  \item{plot}{
+  \item{plots}{
      Logical. If \code{TRUE}, diagnostic plots for observed vs. expected values
      and relative residual distributions are created.
   }
@@ -73,7 +73,7 @@ mean squared error (MSE), root mean squared error (RMSE), mean absolute error (M
 and mean absolute percentage error (MAPE), the coefficient of determination
 (\eqn{R^2}) is calculated.
 
-If \code{plot = TRUE}, the function produces:
+If \code{plots = TRUE}, the function produces:
 \itemize{
   \item a scatter plot of observed versus expected values including the identity line,
   \item a bar plot of relative residual frequencies.
@@ -93,8 +93,23 @@ A \code{list} with two elements:
 }
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/goodness-of-fit.html}{Goodness-of-Fit Metrics page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \references{
-Boehmke B, Greenwell B (2020). \emph{Hands-On Machine Learning with R} (1st ed.). Taylor & Francis, New York, NY.
+Boehmke B, Greenwell B (2020). 
+\emph{Hands-On Machine Learning with R} (1st ed.). 
+Taylor & Francis, New York, NY.
+
+Buturac G (2022)
+Measurement of Economic Forecast Accuracy: A Systematic Overview of the Empirical Literature. 
+\emph{Journal of Risk and Financial Management} 15(1), 1. \doi{https://doi.org/10.3390/jrfm15010001}
+
+Pell B, Kuang Y, Viboud C, Chowell G (2018) 
+Using phenomenological models for forecasting the 2015 ebola challenge. 
+\emph{Epidemics 22}, 62–70. \doi{https://doi.org/10.1016/j.epidem.2016.11.002}
 }
 
 \author{

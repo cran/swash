@@ -6,8 +6,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     2.1.0
-# Last update: 2026-11-01 10:01
+# Version:     2.2.0
+# Last update: 2026-11-22 14:17
 # Copyright (c) 2020-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -148,8 +148,7 @@ setMethod(
     cat("Input\n")
     
     cat(sprintf("  Time points (not NaN)    : %.0f\n", as.integer(object@config$TP)))
-    
-    
+        
     invisible(object)
     
   }
@@ -555,6 +554,186 @@ setMethod(
 
 
 setClass(
+  "gengrowth",
+  slots = list(
+    GrowthModel_OLS = "list",
+    GrowthModel_NLS = "list",
+    y = "numeric",
+    y_cum = "numeric",
+    t = "numeric",
+    config = "list"
+  )
+)
+
+setMethod(
+  "summary", 
+  "gengrowth", 
+  function(object) {
+    
+    GrowthModel_OLS <- object@GrowthModel_OLS
+    GrowthModel_NLS <- object@GrowthModel_NLS
+    config <- object@config
+    
+    cat(model_descriptions[["gengrowth"]], "\n\n")
+    
+    cat("OLS model\n")
+    cat(sprintf("  Growth rate              : %.3f\n", GrowthModel_OLS$r))
+    cat(sprintf("  Growth deceleration      : %.3f\n", GrowthModel_OLS$p))
+    cat(sprintf("  R-squared                : %.3f\n\n", GrowthModel_OLS$fit_metrics$R2))
+    
+    cat("NLS model\n")
+    cat(sprintf("  Growth rate              : %.3f\n", GrowthModel_NLS$r))
+    cat(sprintf("  Growth deceleration      : %.3f\n", GrowthModel_NLS$p))
+    cat(sprintf("  R-squared                : %.3f\n\n", GrowthModel_NLS$fit_metrics$R2))
+    
+    cat("Input\n")
+    
+    cat(sprintf("  Time points (not NaN)    : %.0f\n", as.integer(object@config$TP)))
+    
+    invisible(object)
+    
+  }
+)
+
+setMethod(
+  "plot", 
+  "gengrowth", 
+  function(
+    x, 
+    y = NULL,
+    cp_col = "lightblue",
+    cp_pch = 19,
+    cl_col = "red",
+    x_lab = "Time",
+    y_lab = "Daily infections",
+    plot_title = "Generalized growth model",
+    text_size = 1,
+    anno_size = 0.7,
+    bgrid = TRUE,
+    bgrid_col = "white",
+    bgrid_type = 1,
+    bgrid_size = 1,
+    bg_col = "white",
+    show_model_results = TRUE
+  ) {
+    
+    par_old <- par(no.readonly = TRUE)
+    on.exit(par(par_old))
+    dev.new()
+    
+    t <- x@t
+    y <- x@y
+    y_cum <- x@y_cum
+    
+    GrowthModel_NLS <- x@GrowthModel_NLS
+    GrowthModel_OLS <- x@GrowthModel_OLS
+    
+    if (is.null(GrowthModel_NLS)) {
+      
+      y_pred <- GrowthModel_OLS$y_pred
+      r <- GrowthModel_OLS$r
+      p <- GrowthModel_OLS$p
+      sum_of_squares <- GrowthModel_OLS$fit_metrics$SQT
+      R2 <- GrowthModel_OLS$fit_metrics$R2
+      MAPE <- GrowthModel_OLS$fit_metrics$MAPE
+      
+      model = "OLS"
+      
+    } else {
+      
+      y_pred <- GrowthModel_NLS$y_pred
+      r <- GrowthModel_NLS$r
+      p <- GrowthModel_NLS$p
+      sum_of_squares <- GrowthModel_NLS$fit_metrics$SQT
+      R2 <- GrowthModel_NLS$fit_metrics$R2
+      MAPE <- GrowthModel_NLS$fit_metrics$MAPE
+      
+      model = "NLS"
+      
+    }
+    
+    par(mar=c(5.1, 5, 4.1, 4.1)) 
+    
+    plot(
+      t, 
+      y, 
+      col = cp_col, 
+      "p", 
+      pch = cp_pch, 
+      xlab = x_lab, 
+      ylab = y_lab, 
+      main = plot_title, 
+      cex.axis = text_size, 
+      cex.lab = text_size, 
+      cex.main = text_size
+    )
+    
+    rect(par("usr")[1], par("usr")[3], par("usr")[2], par("usr")[4], col = bg_col)
+    
+    if (bgrid == TRUE) {
+      grid(
+        col = bgrid_col, 
+        lty = bgrid_type, 
+        lwd = bgrid_size
+      )
+    }
+    
+    points(
+      t, 
+      y, 
+      col = cp_col, 
+      pch = 19, 
+      xlab = x_lab, 
+      ylab = y_lab, 
+      main = plot_title, 
+      cex.axis = text_size, 
+      cex.lab = text_size, 
+      cex.main = text_size
+    )
+    
+    lines(
+      t, 
+      y_pred, 
+      col = cl_col
+    )
+    
+    if(isTRUE(show_model_results)) {
+      text (paste0("r = ", round(r, 5)), x = 0, y = max(y), pos = 4, cex = anno_size)
+      text (paste0("p = ", round(p, 5)), x = 0, y = (max(y)-(max(y)*0.04*anno_size)), pos = 4, cex = anno_size)
+      text (paste0("SSQ = ", round(sum_of_squares, 3)), x = 0, y = (max(y)-(max(y)*0.12*anno_size)), pos = 4, cex = anno_size)
+      text (paste0("R^2 = ", round(R2, 3)), x = 0, y = (max(y)-(max(y)*0.16*anno_size)), pos = 4, cex = anno_size)
+      text (paste0("MAPE = ", round(MAPE, 3)), x = 0, y = (max(y)-(max(y)*0.20*anno_size)), pos = 4, cex = anno_size)
+    }
+    
+    invisible(x)
+  }
+)
+
+setMethod(
+  "print", 
+  "gengrowth", 
+  function(x) {
+    
+    cat(model_descriptions[["gengrowth"]], "\n")
+    cat ("Use summary() for results", "\n")
+    
+  }
+)
+
+setMethod(
+  "show", 
+  "gengrowth", 
+  function(object) {
+    
+    cat(model_descriptions[["gengrowth"]], "\n")
+    cat ("Use summary() for results", "\n")
+    
+  }
+)
+
+
+
+setClass(
   "hawkes",
   slots = list(
     y = "numeric",
@@ -587,7 +766,7 @@ setMethod(
     cat(sprintf("  Mu                       : %.3f\n", mu))
     cat(sprintf("  Alpha                    : %.3f\n", alpha))
     cat(sprintf("  Beta                     : %.3f\n", beta))
-    cat(sprintf("  Breaking ratio           : %.3f\n\n", br))
+    cat(sprintf("  Branching ratio          : %.3f\n\n", br))
     
     cat(sprintf("  Sum of squares           : %.3f\n", fit_metrics$SQR))
     cat(sprintf("  R-squared                : %.3f\n", fit_metrics$R2))
@@ -1318,7 +1497,7 @@ exponential_growth <-
     fit_metrics <- metrics(
       observed = y,
       expected = y_pred,
-      plot = FALSE
+      plots = FALSE
     )
     
     fit_metrics <- fit_metrics[[1]]
@@ -1402,7 +1581,7 @@ exponential_growth <-
           fit_metrics_NLS <- metrics(
             observed = y,
             expected = y_pred_NLS,
-            plot = FALSE
+            plots = FALSE
           )
           
           fit_metrics_NLS <- fit_metrics_NLS[[1]]
@@ -1463,6 +1642,187 @@ exponential_growth <-
     
   }
 
+generalized_growth <-
+  function(
+    y, 
+    t = NULL,
+    nls = TRUE,
+    nls_start = list(a = 1, b = 1),
+    impute_missing_values = FALSE,
+    add_constant = 1,
+    verbose = FALSE
+  ) {
+    
+    TP <- length(y)
+    
+    if(is.null(t)) {
+      t <- 1:TP
+    }
+    
+    yt_ols <- 
+      .clean_timeseries(
+        y = y,
+        t = t,
+        impute_missing_values = impute_missing_values,
+        accept_non_positive_values = FALSE,
+        add_constant = add_constant,
+        time_counter = TRUE,
+        verbose = verbose
+      )
+    
+    y <- yt_ols$y
+    y_cum <- cumsum(y)
+    t <- yt_ols$t
+
+    if(isTRUE(verbose)) {
+      cat("Performing OLS estimation ... ")
+    }
+    
+    log_y <- log10(y)
+    log_y_cum <- log10(y_cum)
+    
+    linpowmodel <- lm(log_y ~ log_y_cum)
+    
+    r <- 10^linpowmodel$coefficients[1]    
+    p <- linpowmodel$coefficients[2]
+       
+    y_pred <- 10^(predict(linpowmodel))
+    
+    fit_metrics <- metrics(
+      observed = y,
+      expected = y_pred,
+      plots = FALSE
+    )
+    
+    fit_metrics <- fit_metrics[[1]]
+    
+    model_growth_ols_list <- 
+      list (
+        r = r,
+        p = p,
+        y_pred = y_pred,
+        model_data = linpowmodel,
+        fit_metrics = fit_metrics
+      )
+    
+    if(isTRUE(verbose)) {
+      cat("OK", "\n")
+    }
+
+    model_growth_nls_list <- list()
+    nls_estimation <- TRUE
+    nls_error_message <- NULL
+    
+    if (isTRUE(nls)) {
+      
+      yt_nls <- 
+        .clean_timeseries(
+          y = y,
+          t = t,
+          impute_missing_values = impute_missing_values,
+          accept_non_positive_values = TRUE,
+          add_constant = FALSE,
+          time_counter = TRUE,
+          verbose = verbose
+        )
+      
+      if(is.null(nls_start)) {
+        
+        nls_start <-
+          list(
+            a = r,
+            b = p
+          )
+        
+        message("No start values for NLS estimation provided. Using coefficients from OLS estimation.")
+
+      }
+      
+      y <- yt_nls$y
+      y_cum <- cumsum(y)
+      t <- yt_nls$t
+      
+      if(isTRUE(verbose)) {
+        cat("Trying nonlinear estimation ... ")
+      }
+      
+      tryCatch(
+        {
+          
+          powmodel <- 
+            nls(
+              y~a*y_cum^b,
+              start = nls_start
+            )
+          
+          powmodel_summary <- summary(powmodel)
+          
+          r_NLS <- powmodel_summary$coefficients[1]
+          
+          p_NLS <- powmodel_summary$coefficients[2]
+          
+          y_pred_NLS <- predict(powmodel)
+          
+          fit_metrics_NLS <- metrics(
+            observed = y,
+            expected = y_pred_NLS,
+            plots = FALSE
+          )
+          
+          fit_metrics_NLS <- fit_metrics_NLS[[1]]
+          
+          model_growth_nls_list <- 
+            list(
+              r = r_NLS,
+              p = p_NLS,
+              y_pred = y_pred_NLS,
+              model_data = powmodel,
+              fit_metrics = fit_metrics_NLS
+            )
+          
+        },
+        
+        error = function(cond) {
+          
+          nls_error_message <<- paste0("Nonlinear estimation failed: ", conditionMessage(cond))
+          message(nls_error_message)
+          
+        }
+        
+      )
+      
+      if (length(model_growth_nls_list) == 0) {
+        nls_estimation <- FALSE
+      }
+      
+      if(isTRUE(verbose)) {
+        cat("OK", "\n")
+      }
+      
+    }
+    
+    TP <- length(y)
+    
+    config <-
+      list (
+        TP = TP,
+        nls = nls,
+        nls_start = nls_start,
+        nls_estimation = nls_estimation,
+        nls_error_message = nls_error_message
+      )
+    
+    new(
+      "gengrowth",
+      GrowthModel_OLS = model_growth_ols_list, 
+      GrowthModel_NLS = model_growth_nls_list,
+      y = y,
+      y_cum = y_cum,
+      t = t,
+      config = config
+    )
+    
+  }
 
 logistic_growth <- 
   function (
@@ -1699,7 +2059,7 @@ logistic_growth <-
     fit_metrics_ols <- metrics(
       observed = y,
       expected = y_pred,
-      plot = FALSE
+      plots = FALSE
     )
     
     fit_metrics_ols <- fit_metrics_ols[[1]]
@@ -1771,7 +2131,7 @@ logistic_growth <-
           fit_metrics_nls <- metrics(
             observed = y,
             expected = y_pred,
-            plot = FALSE
+            plots = FALSE
           )
           
           fit_metrics_nls <- fit_metrics_nls[[1]]
@@ -1932,7 +2292,7 @@ hawkes_growth <-
     fit_metrics <- metrics(
       observed = y,
       expected = y_pred,
-      plot = FALSE
+      plots = FALSE
     )
     
     fit_metrics <- fit_metrics[[1]]
@@ -2137,7 +2497,7 @@ breaks_growth <-
       segment_model_fit_metrics <- metrics(
         segment_model_y,
         segment_model_y_pred,
-        plot = FALSE
+        plots = FALSE
       )
       
       segment_model_fit_metrics <- segment_model_fit_metrics[[1]]

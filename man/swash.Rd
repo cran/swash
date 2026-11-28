@@ -36,6 +36,11 @@ The built-in function \code{swash_backwash} is used for the analysis.
 See \code{\link{swash_backwash}} for further details.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/swash-backwash.html}{Swash-Backwash Model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{sbm-class}}
 }

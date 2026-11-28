@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.0.3
-# Last update: 2026-10-24 10:49
+# Version:     1.0.4
+# Last update: 2026-11-15 19:32
 # Copyright (c) 2022-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -73,7 +73,8 @@ plot_coef_ci <- function(
     pch = 15,
     cex = 2,
     lwd = 5,
-    y.cex = 0.8
+    y.cex = 0.8,
+    x.cex = 1
 ) {
   
   if (
@@ -215,8 +216,9 @@ plot_coef_ci <- function(
     yaxt = "n", 
     ylab = "", 
     xaxt = "n", 
-    cex = 0.1, 
-    xlab = plot.xlab, 
+    cex = 0.1,
+    xlab = plot.xlab,
+    cex.lab = x.cex,
     main = plot.main
   )
   
@@ -230,7 +232,7 @@ plot_coef_ci <- function(
   
   par(las=1)
   
-  axis (
+  axis(
     side = 2, 
     at = 1:nrow(data_plot), 
     labels = data_plot$coef_names, 
@@ -274,7 +276,7 @@ metrics <-
   function(
     observed,
     expected,
-    plot = TRUE,
+    plots = TRUE,
     plot.main = "Observed vs. expected",
     xlab = "Observed",
     ylab = "Expected",
@@ -303,29 +305,50 @@ metrics <-
       }
     }
     
-    observed_expected$residuals <- observed_expected$expected-observed_expected$observed
-    observed_expected$residuals_abs <- abs(observed_expected$expected-observed_expected$observed)
-    observed_expected$residuals_sq <- (observed_expected$expected-observed_expected$observed)^2
+    observed_expected$residuals <- 
+      observed_expected$observed - observed_expected$expected
+    
+    observed_expected$residuals_abs <- 
+      abs(observed_expected$observed-observed_expected$expected)
+    
+    observed_expected$residuals_sq <- 
+      (observed_expected$observed-observed_expected$expected)^2
+
     observed_expected$residuals_rel <- ifelse(
       observed_expected$observed == 0,
-      0,
-      observed_expected$residuals/observed_expected$observed * 100
+      NA_real_,
+      observed_expected$residuals / observed_expected$observed * 100
     )
-    observed_expected$residuals_rel_abs <- abs(observed_expected$residuals_rel)
+    
+    observed_expected$residuals_rel_abs <- 
+      abs(
+        observed_expected$residuals_rel
+        )
     
     SQR <- sum(observed_expected$residuals_sq, na.rm = na.rm)
+    
     SAR <- sum(observed_expected$residuals_abs, na.rm = na.rm)
+    
     SQT <- sum((observed_expected$observed - mean(observed_expected$observed, na.rm = na.rm))^2, na.rm = na.rm)
+    
     R2 <- NA
-    if(SQT > 0) {
+    if((is.finite(SQT)) && (SQT > 0)) {
       R2 <- (1-(SQR/SQT))  
     }
-    MSE <- mean((observed_expected$observed - observed_expected$expected)^2, na.rm = na.rm)
-    RMSE <- sqrt(MSE)
-    MAE <- mean(abs(observed_expected$observed - observed_expected$expected), na.rm = na.rm)
-    MAPE <- mean(observed_expected$residuals_rel_abs, na.rm = na.rm)
     
-    if (plot == TRUE) {
+    MSE <- mean((observed_expected$observed - observed_expected$expected)^2, na.rm = na.rm)
+    
+    RMSE <- sqrt(MSE)
+    
+    MAE <- mean(abs(observed_expected$observed - observed_expected$expected), na.rm = na.rm)
+    
+    MAPE <- NA
+    valid_ape <- observed_expected$residuals_rel_abs[is.finite(observed_expected$residuals_rel_abs)]
+    MAPE <- if (length(valid_ape) > 0) {
+      mean(valid_ape)
+    }
+    
+    if (isTRUE(plots)) {
       
       min = min(observed_expected$observed)
       max = max(observed_expected$observed)
@@ -355,38 +378,55 @@ metrics <-
       )
       
       abline(coef = c(0,1), col = line.col)
+    
+      valid_rel <- observed_expected$residuals_rel[
+        is.finite(observed_expected$residuals_rel)
+      ]
       
-      Y_residuals_stat <- 
-        data.frame(
-          table(
-            cut(
-              observed_expected$residuals_rel, 
-              breaks = c(-Inf, seq(-90, 90, 10), Inf)
-            )
+      Y_residuals_stat <- data.frame(
+        table(
+          cut(
+            valid_rel,
+            breaks = c(-Inf, seq(-90, 90, 10), Inf)
           )
         )
+      )
+      
       colnames(Y_residuals_stat) <- c("Range", "Freq")
       
-      Y_residuals_stat$Freq_rel <- round(Y_residuals_stat$Freq/sum(Y_residuals_stat$Freq)*100, 2)
+      Y_residuals_stat$Freq_rel <- 
+        round(
+          Y_residuals_stat$Freq / length(valid_rel) * 100,
+          2
+        )
       
-      barplot (
-        Y_residuals_stat$Freq_rel, 
-        names.arg = Y_residuals_stat$Range, 
-        ylim = c(0, max(Y_residuals_stat$Freq_rel)*1.5),
+      barplot(
+        Y_residuals_stat$Freq_rel,
+        names.arg = Y_residuals_stat$Range,
+        ylim = c(0, max(Y_residuals_stat$Freq_rel) * 1.5),
         main = plot_residuals.main
       )
       
+      valid_ape <- observed_expected$residuals_rel_abs[
+        is.finite(observed_expected$residuals_rel_abs)
+      ]
+      
+      within_10 <- sum(valid_ape < 10) / length(valid_ape) * 100
+      within_20 <- sum(valid_ape < 20) / length(valid_ape) * 100
+      within_30 <- sum(valid_ape < 30) / length(valid_ape) * 100
+      
       legend(
-        "topleft", 
+        "topleft",
         legend = c(
-          paste0("+/- 30 %: ", round(sum(Y_residuals_stat[8:13,]$Freq_rel), 1), " %"),
-          paste0("+/- 20 %: ", round(sum(Y_residuals_stat[9:12,]$Freq_rel), 1), " %"),
-          paste0("+/- 10 %: ", round(sum(Y_residuals_stat[10:11,]$Freq_rel), 1), " %")
+          paste0("+/- 30 %: ", round(within_30, 1), " %"),
+          paste0("+/- 20 %: ", round(within_20, 1), " %"),
+          paste0("+/- 10 %: ", round(within_10, 1), " %")
         ),
         cex = legend.cex
       )
       
     }
+      
     
     fit_metrics <- list(
       SQR = SQR,

@@ -5,8 +5,8 @@
 # Author:      Thomas Wieland
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     2.0.2
-# Last update: 2026-10-31 15:31
+# Version:     2.1.0
+# Last update: 2026-11-28 09:35
 # Copyright (c) 2021-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -255,6 +255,141 @@ setMethod(
     
   }
 )
+
+
+setGeneric(
+  "impute_missing_values", 
+  function(
+    object,
+    verbose = FALSE
+  ) {
+    standardGeneric("impute_missing_values")
+  }
+)
+
+setMethod(
+  "impute_missing_values",
+  "infpan",
+  function(
+    object,
+    verbose = FALSE
+  ) {
+    
+    input_data <- object@input_data
+    
+    col_region <- object@index_col_names[1]
+    col_date <- object@index_col_names[2]
+    col_cases <- object@cases_col_name
+    
+    N <- object@data_statistics[1]
+    N_names <- levels(as.factor(input_data[[col_region]]))
+    
+    TP <- object@data_statistics[2]
+    
+    nrow_input_data <- nrow(input_data)
+    nrow_input_data_missing <- nrow(input_data[(is.na(input_data[[col_cases]]) | is.infinite(input_data[[col_cases]])),])
+    
+    if (nrow_input_data_missing > 0) {
+      
+      if (isTRUE(verbose)) {
+        cat(paste0("Imputing missing values from cases in column '", col_cases,"' for ", N, " regions ... "))
+      }
+      
+      i <- 0
+      
+      data_imputed <- 
+        data.frame(
+          matrix(ncol = 2)
+        )
+      colnames(data_imputed) <- 
+        c(
+          paste0(col_region, "_", col_date),
+          col_cases
+        )
+      
+      for (i in 1:N) {
+        
+        input_data_i <- 
+          input_data[input_data[[col_region]] == N_names[i],]
+        
+        input_data_i <- input_data_i[order(input_data_i[[col_region]], input_data_i[[col_date]]),]
+        
+        input_data_i_imputed <- 
+          .clean_timeseries(
+            y = input_data_i[[col_cases]],
+            t = input_data_i[[col_date]],
+            impute_missing_values = TRUE,
+            accept_non_positive_values = TRUE,
+            add_constant = 1,
+            time_counter = FALSE,
+            verbose = FALSE
+          )
+        
+        y_imputed <- input_data_i_imputed$y
+        
+        data_imputed_i <- data.frame(
+          input_data_i[[paste0(col_region, "_", col_date)]],
+          y_imputed
+        )
+        colnames(data_imputed_i) <- colnames(data_imputed)
+        
+        data_imputed <- rbind(
+          data_imputed,
+          data_imputed_i
+        )
+        
+      }
+      
+      data_imputed <- data_imputed[!is.na(data_imputed[[paste0(col_region, "_", col_date)]]),]
+      
+      input_data[col_cases] <- NULL
+      
+      input_data_imputed <-
+        merge(
+          input_data,
+          data_imputed,
+          by.x = paste0(col_region, "_", col_date),
+          by.y = paste0(col_region, "_", col_date)
+        )
+      
+      infpan_object <- 
+        new(
+          "infpan", 
+          input_data = data.frame(input_data_imputed),
+          data_statistics = object@data_statistics,
+          index_col_names = object@index_col_names,
+          cases_col_name = object@cases_col_name,
+          other_cols = object@other_cols,
+          time_format = object@time_format,
+          time_unit = object@time_unit,
+          geodata = object@geodata,
+          timestamp = object@timestamp
+        )
+      
+      infpan_object <- add_timestamp(
+        infpan_object,
+        function_or_method = "impute_missing_values(infpan)",
+        process = paste0("Imputed missing values from cases in column '", col_cases,"' for ", N, " regions")
+      )
+      
+      if (isTRUE(verbose)) {
+        cat("OK", "\n")
+      }
+      
+      invisible(infpan_object)
+      
+    } else {
+      
+      warning(paste0("Infections panel data does not contain missing values. Cases column '", col_cases, "' was not changed"))
+      
+      invisible(object)
+      
+    }
+    
+  }
+    
+)
+
 
 setGeneric(
   "calculate_rollmean", 
@@ -1349,6 +1484,184 @@ setMethod(
 
 
 setGeneric(
+  "growth_initial_generalized", 
+  function(
+    object,
+    time_units = 10,
+    nls = TRUE,
+    nls_start = list(a = 1, b = 1),
+    add_constant = 1,
+    verbose = FALSE
+  ) {
+    standardGeneric("growth_initial_generalized")
+  }
+)
+
+setMethod(
+  "growth_initial_generalized",
+  "infpan", 
+  function(
+    object,
+    time_units = 10,
+    nls = TRUE,
+    nls_start = list(a = 1, b = 1),
+    add_constant = 1,
+    verbose = FALSE
+  ) {
+    
+    N <- object@data_statistics[1]
+    
+    col_cases <- object@cases_col_name
+    col_region <- object@index_col_names[1]
+    col_date <- object@index_col_names[2]
+    
+    time_format <- object@time_format
+    
+    input_data <- object@input_data
+    
+    N_names <- levels(as.factor(input_data[[col_region]]))
+    
+    generalized_growth_models <- list()
+    
+    results <- data.frame(matrix(ncol = 14))
+    
+    for (i in 1:N) {
+      
+      input_data_i <- 
+        input_data[input_data[[col_region]] == N_names[i],]
+      
+      if (time_units > nrow(input_data_i)) {
+        stop(paste0("Dataset of region ", N_names[i], " contains ", nrow(input_data_i), " time units but ", time_units, " were stated."))  
+      }
+      
+      input_data_i <-
+        input_data_i[order(input_data_i[[col_date]]),]
+      
+      input_data_cases <- 
+        data.frame(
+          input_data_i[[col_cases]], 
+          input_data_i[[col_date]]
+        )
+      
+      input_data_cases <- input_data_cases[1:time_units,]
+      colnames(input_data_cases) <- c("y", "t")
+      
+      if (nrow(input_data_cases) > 1) {
+        
+        min_date <- min(input_data_cases$t)
+        max_date <- max(input_data_cases$t)
+        
+        generalized_growth_i <-
+          generalized_growth(
+            y = input_data_cases$y, 
+            t = input_data_cases$t, 
+            nls = nls,
+            nls_start = nls_start,
+            add_constant = add_constant,
+            verbose = verbose
+          )
+        
+        results[i,1] <- N_names[i]
+        results[i,2] <- as.Date(min_date, format = time_format)
+        results[i,3] <- as.Date(max_date, format = time_format)
+        
+        results[i,4] <- generalized_growth_i@GrowthModel_OLS$r
+        results[i,5] <- generalized_growth_i@GrowthModel_OLS$p
+        results[i,6] <- generalized_growth_i@GrowthModel_OLS$fit_metrics$SQR
+        results[i,7] <- generalized_growth_i@GrowthModel_OLS$fit_metrics$R2
+        results[i,8] <- generalized_growth_i@GrowthModel_OLS$fit_metrics$MAPE
+        
+        if (isTRUE(generalized_growth_i@config$nls_estimation)) {
+          
+          results[i,9] <- generalized_growth_i@GrowthModel_NLS$r
+          results[i,10] <- generalized_growth_i@GrowthModel_NLS$p
+          results[i,11] <- generalized_growth_i@GrowthModel_NLS$fit_metrics$SQR
+          results[i,12] <- generalized_growth_i@GrowthModel_NLS$fit_metrics$R2
+          results[i,13] <- generalized_growth_i@GrowthModel_NLS$fit_metrics$MAPE
+          
+        } else {
+          
+          results[i,14] <- generalized_growth_i@config$nls_error_message 
+          
+        }
+        
+        generalized_growth_models <- 
+          append(
+            generalized_growth_models, 
+            generalized_growth_i
+          )
+        
+        generalized_growth_models[[N_names[i]]] <- generalized_growth_i
+        
+      } else {
+        
+        warning(paste0("No cases for region ", N_names[i], ". No generalized growth model built."))
+        
+        results[i,1] <- N_names[i]
+        results[i,2:14] <- NA
+        
+      }
+      
+    }
+    
+    colnames(results) <-
+      c(
+        "region",
+        "min_date",
+        "max_date",
+        "r_OLS",
+        "p_OLS",
+        "SSQ_OLS",
+        "R2_OLS",
+        "MAPE_OLS",
+        "r_NLS",
+        "p_NLS",
+        "SSQ_NLS",
+        "R2_NLS",
+        "MAPE_NLS"
+      )
+    
+    growthmodels_object <- 
+      new(
+        "growthmodels", 
+        results = results,
+        growth_models = generalized_growth_models,
+        model_type = "Generalized",
+        results_cols = c(
+          "region", 
+          "r_OLS", 
+          "p_OLS", 
+          "R2_OLS",
+          "r_NLS", 
+          "p_NLS", 
+          "R2_NLS"
+        ),
+        results_cols_names = c(
+          col_region, 
+          "OLS Growth rate",
+          "OLS Growth deceleration",
+          "OLS R-squared",
+          "NLS Growth rate",
+          "NLS Growth deceleration",
+          "NLS R-squared"
+        ),
+        data_statistics = object@data_statistics,
+        time_format = object@time_format
+      )
+    
+    growthmodels_object <- add_timestamp(
+      growthmodels_object,
+      function_or_method = "growth_initial_generalized",
+      process = "Analysis of generalized growth and creation of growthmodels object"
+    )
+    
+    invisible(growthmodels_object)
+    
+  }
+)
+
+
+setGeneric(
   "growth_breaks", 
   function(
     object,
@@ -1669,7 +1982,7 @@ setMethod(
           "Baseline",
           "Excitation",
           "Decay",
-          "Breaking ratio"
+          "Branching ratio"
         ),
         data_statistics = object@data_statistics,
         time_format = object@time_format

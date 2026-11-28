@@ -46,6 +46,11 @@ This function internally uses \code{spdep::moran.test} for calculation (see the 
 The results are written in the \code{nbmatrix} instance and displayed in the summary.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/autocorrelation-cluster.html}{Statistics for spatial autocorrelation and clusters page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{nbmatrix-class}}
 }
@@ -54,15 +59,20 @@ object of class \code{\link{nbmatrix-class}}
 Cliff AD, Ord JK (1981) Spatial Processes: Models & Applications. 
 \url{https://archive.org/details/spatialprocesses0000clif}
 
-GeoDa Center (2026) GeoDa. An Introduction to Spatial Data Science. 
-\url{https://geodacenter.github.io/}
+Getis A, Ord JK (1992)
+The analysis of spatial association by use of distance statistics. 
+\emph{Geographical Analysis} 24 (3), 189-206. \doi{https://doi.org/10.1111/j.1538-4632.1992.tb00261.x}
+
+Griffith D (2009) 
+Spatial Autocorrelation. 
+In: Kitchin R, Thrift N (eds), \emph{International Encyclopedia of Human Geography}, 308-316.
 
 Moran PAP (1950) Notes on Continuous Stochastic Phenomena. 
-\emph{Biometrika} 37(1/2) 17–23. 
+\emph{Biometrika} 37(1/2), 17-23. 
 \doi{https://doi.org/10.2307/2332142}
 
 Wieland T (2020) Flatten the Curve! Modeling SARS-CoV-2/COVID-19 Growth in Germany at the County Level. 
-\emph{REGION} 7(2), 43–83. \doi{https://doi.org/10.18335/region.v7i2.324}
+\emph{REGION} 7(2), 43-83. \doi{https://doi.org/10.18335/region.v7i2.324}
 
 Wieland T (2022) Spatial patterns of excess mortality in the first year of the COVID-19 pandemic in Germany. 
 \emph{European Journal of Geography} 13(4), 18-33. \doi{https://doi.org/10.48088/ejg.t.wie.13.4.018.033}

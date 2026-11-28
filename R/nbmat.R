@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     2.0.0
-# Last update: 2026-09-26 14:02
+# Version:     2.1.0
+# Last update: 2026-11-28 13:11
 # Copyright (c) 2022-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -31,6 +31,7 @@ setClass(
     moran = "list",
     getisord = "list",
     gstar = "list",
+    local_moran = "list",
     data_col = "character",
     config = "list",
     timestamp = "list"
@@ -46,6 +47,7 @@ setClass(
     moran = list(),
     getisord = list(),
     gstar = list(),
+    local_moran = list(),
     data_col = character(),
     config = list(),
     timestamp = list()
@@ -119,6 +121,31 @@ setMethod(
       
       cat("\n")
       cat("Use your_nbmatriobject@gstar$Gi_estimates to access the full table", "\n")
+      
+    }
+    
+    local_moran <- object@local_moran
+    if(length(local_moran) > 0) {
+      
+      results_col_names <- local_moran$results_col_names
+      I_estimates <- local_moran$I_estimates
+      I_estimates <- 
+        .rename_cols(
+          I_estimates,
+          results_col_names
+        )
+      I_estimates <- I_estimates[, 1:(ncol(I_estimates) - 2)]
+      
+      cat("\n")
+      cat(paste0(spatial_statistics_descriptions[["local_moran"]]), "\n")
+      cat(paste0("(Showing first and last 5 of ", nrow(I_estimates), " cases)"), "\n")
+      
+      print(head(I_estimates, 5))
+      cat("...", "\n")
+      print(tail(I_estimates, 5))
+      
+      cat("\n")
+      cat("Use your_nbmatriobject@local_moran$I_estimates to access the full table", "\n")
       
     }
     
@@ -281,6 +308,7 @@ setMethod(
         moran = object@moran,
         getisord = object@getisord,
         gstar = object@gstar,
+        local_moran = object@local_moran,
         data_col = data_col,
         config = object@config,
         timestamp = object@timestamp
@@ -385,6 +413,7 @@ setMethod(
         moran = moran,
         getisord = object@getisord,
         gstar = object@gstar,
+        local_moran = object@local_moran,
         data_col = object@data_col,
         config = object@config,
         timestamp = object@timestamp
@@ -477,6 +506,7 @@ setMethod(
         moran = object@moran,
         getisord = getisord,
         gstar = object@gstar,
+        local_moran = object@local_moran,
         data_col = object@data_col,
         config = object@config,
         timestamp = object@timestamp
@@ -532,7 +562,7 @@ setMethod(
     nb <- object@nb
     
     gstar_results <-
-      local_gstar_perm(
+      sfdep::local_gstar_perm(
         x = polygon_data[[data_col]],
         nb = nb,
         wt = weights,
@@ -579,6 +609,7 @@ setMethod(
         moran = object@moran,
         getisord = object@getisord,
         gstar = gstar,
+        local_moran = object@local_moran,
         data_col = object@data_col,
         config = object@config,
         timestamp = object@timestamp
@@ -588,6 +619,109 @@ setMethod(
       nbmatrix_object,
       function_or_method = "gstar",
       process = paste0("Calculated ", spatial_statistics_descriptions$gstar, " for data column '", data_col, "'")
+    )
+    
+    invisible(nbmatrix_object)
+    
+  }
+)
+
+
+setGeneric(
+  "moran_local",
+  function(
+    object,
+    alternative = "greater",
+    nsim = 999,
+    verbose = FALSE
+  ) {
+    standardGeneric("moran_local")
+  }
+)
+
+setMethod(
+  "moran_local",
+  "nbmatrix",
+  function(
+    object,
+    alternative = "greater",
+    nsim = 999,
+    verbose = FALSE
+  ) {
+    
+    data_col <- object@data_col
+    
+    if(length(data_col) == 0) {
+      stop("No definition for data column to be analyzed. Run nbstat() first")
+    }
+    
+    if(isTRUE(verbose)) {
+      cat(paste0("Calculating ", spatial_statistics_descriptions$local_moran, " for data column '", data_col, "' ... "))
+    }
+    
+    polygon_data <- object@polygon_data
+    regions_col_name <- object@regions_col_name
+    
+    weights <- object@weights
+    nb <- object@nb
+    
+    local_moran_results <- sfdep::local_moran(
+      x = polygon_data[[data_col]],
+      nb = nb,
+      wt = weights$weights,
+      alternative = alternative,
+      nsim = nsim
+    )
+    
+    local_moran_results[[regions_col_name]] <- polygon_data[[regions_col_name]]
+    
+    local_moran_results <-
+      local_moran_results[c(regions_col_name, colnames(local_moran_results)[1:length(colnames(local_moran_results))-1])]
+    
+    results_cols_names <- local_moran_df_colnames
+    
+    local_moran <- 
+      list(
+        I_estimates = local_moran_results,
+        results_col_names = results_cols_names,
+        config = list(
+          alternative = alternative,
+          nsim = nsim
+        )
+      )
+    
+    if(isTRUE(verbose)) {
+      cat("OK", "\n")
+    }
+    
+    nbmatrix_object <-
+      new(
+        "nbmatrix",
+        nb = object@nb,
+        nbmat = object@nbmat,
+        weights = object@weights,
+        nbcount = object@nbcount,
+        regions_col_name = object@regions_col_name,
+        geodata = object@geodata,
+        N = object@N,
+        N_neighbors = object@N_neighbors,
+        polygon_data = object@polygon_data,
+        nbmat_data = object@nbmat_data,
+        nbmat_data_aggregate = object@nbmat_data_aggregate,
+        func = object@func,
+        moran = object@moran,
+        getisord = object@getisord,
+        gstar = object@gstar,
+        local_moran = local_moran,
+        data_col = object@data_col,
+        config = object@config,
+        timestamp = object@timestamp
+      )
+    
+    nbmatrix_object <- add_timestamp(
+      nbmatrix_object,
+      function_or_method = "moran_local",
+      process = paste0("Calculated ", spatial_statistics_descriptions$local_moran, " for data column '", data_col, "'")
     )
     
     invisible(nbmatrix_object)
@@ -642,8 +776,7 @@ setMethod(
         )
   
     } else if(statistic == "gstar") {
-    # Results of gstar()
-      
+
       if(is.null(attribute)) {
         stop(paste0("Parameter statistic was set to 'gstar'. Parameter attribute must be specified."))
       }
@@ -677,6 +810,45 @@ setMethod(
         merge(
           geodata,
           Gi_estimates[c(regions_col_name, data_col_stat)],
+          by.x = regions_col_name,
+          by.y = regions_col_name
+        )
+      
+    } else if(statistic == "local_moran") {
+
+      if(is.null(attribute)) {
+        stop(paste0("Parameter statistic was set to 'local_moran'. Parameter attribute must be specified."))
+      }
+      
+      local_moran <- x@local_moran
+      if(length(local_moran) == 0) {
+        stop(paste0("nbmatrix object does not include calculation of ", spatial_statistics_descriptions[["local_moran"]], ". Run gstar() first."))
+      }
+      
+      i <- 0
+      data_col_stat <- NULL
+      for(i in 1:length(local_moran_df_colnames)) {
+        if(attribute == local_moran_df_colnames[[i]]) {
+          data_col_stat <- names(local_moran_df_colnames)[i]
+        }
+      }
+      
+      if(is.null(data_col_stat)) {
+        stop(paste0("The specified attribute '", attribute, "' is not included in the ", spatial_statistics_descriptions[["local_moran"]], " data"))
+      }
+      
+      I_estimates <- local_moran$I_estimates
+      
+      if(!data_col_stat %in% colnames(I_estimates)) {
+        stop(paste0("The local_moran dataframe does not include the column '", data_col_stat, "'"))
+      }
+      
+      regions_col_name <- colnames(I_estimates)[1]
+      
+      geodata_stat <-
+        merge(
+          geodata,
+          I_estimates[c(regions_col_name, data_col_stat)],
           by.x = regions_col_name,
           by.y = regions_col_name
         )

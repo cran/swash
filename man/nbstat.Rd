@@ -48,22 +48,36 @@ The results are saved in the \code{nbmatrix} object.
 If \code{func} is set to NULL, \code{nbstat} is used to specify the data column used for further analyses (e.g., \code{moran()}).
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/neighborhood-matrix.html}{Neighborhood matrix and spatial weights page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{nbmatrix-class}}
 }
 
 \references{
-Cliff AD, Ord JK (1981) Spatial Processes: Models & Applications. 
+Cliff AD, Ord JK (1981) 
+\emph{Spatial Processes: Models & Applications}. 
 \url{https://archive.org/details/spatialprocesses0000clif}
 
-GeoDa Center (2026) GeoDa. An Introduction to Spatial Data Science. 
-\url{https://geodacenter.github.io/}
+Getis A, Aldstadt J (2004) 
+Constructing the spatial weights matrix using a local statistic. 
+\emph{Geographical Analysis} 36(2), 90-104. \doi{https://doi.org/10.1111/j.1538-4632.2004.tb01127.x}
 
-Wieland T (2020) Flatten the Curve! Modeling SARS-CoV-2/COVID-19 Growth in Germany at the County Level. 
+Wieland T (2020) 
+Flatten the Curve! Modeling SARS-CoV-2/COVID-19 Growth in Germany at the County Level. 
 \emph{REGION} 7(2), 43–83. \doi{https://doi.org/10.18335/region.v7i2.324}
 
-Wieland T (2022) Spatial patterns of excess mortality in the first year of the COVID-19 pandemic in Germany. 
+Wieland T (2022) 
+Spatial patterns of excess mortality in the first year of the COVID-19 pandemic in Germany. 
 \emph{European Journal of Geography} 13(4), 18-33. \doi{https://doi.org/10.48088/ejg.t.wie.13.4.018.033}
+
+Zhou X, Lin H (2008)
+Spatial Weights Matrix. 
+In: Shekhar S, Xiong H (eds) \emph{Encyclopedia of GIS}. Springer: Boston, MA. 
+\doi{https://doi.org/10.1007/978-0-387-35973-1_1307}
 }
 
 \author{

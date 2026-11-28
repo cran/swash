@@ -43,6 +43,11 @@ This function internally uses \code{spdep::globalG.test} for calculation (see th
 The results are written in the \code{nbmatrix} instance and displayed in the summary.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/autocorrelation-cluster.html}{Statistics for spatial autocorrelation and clusters page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{nbmatrix-class}}
 }
@@ -51,14 +56,13 @@ object of class \code{\link{nbmatrix-class}}
 Cliff AD, Ord JK (1981) Spatial Processes: Models & Applications. 
 \url{https://archive.org/details/spatialprocesses0000clif}
 
-GeoDa Center (2026) GeoDa. An Introduction to Spatial Data Science. 
-\url{https://geodacenter.github.io/}
+Getis A, Ord JK (1992)
+The analysis of spatial association by use of distance statistics. 
+\emph{Geographical Analysis} 24 (3), 189-206. \doi{https://doi.org/10.1111/j.1538-4632.1992.tb00261.x}
 
-Getis A, Ord JK (1992). The analysis of spatial association by use of distance statistics. 
-\emph{Geographical Analysis} 24 (3), 189–206. \doi{https://doi.org/10.1111/j.1538-4632.1992.tb00261.x}
-
-Ord JK, Getis A (1995) Local Spatial Autocorrelation Statistics: Distributional Issues and an Application. 
-\emph{Geographical Analysis} 27, 286-306. \doi{https://doi.org/10.1111/j.1538-4632.1995.tb00912.x}
+Griffith D (2009) 
+Spatial Autocorrelation. 
+In: Kitchin R, Thrift N (eds), \emph{International Encyclopedia of Human Geography}, 308-316.
 }
 
 \author{

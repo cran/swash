@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.2.0
-# Last update: 2026-10-25 13:27
+# Version:     1.2.1
+# Last update: 2026-11-22 14:30
 # Copyright (c) 2025-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -308,7 +308,7 @@ as_balanced <-
 
 .check_negative <- function(y) {
  
-  if(any(y < 0)) {
+  if(any(y < 0, na.rm = TRUE)) {
     warning(paste0("Data contains ", length(y[y < 0]), " negative values which are set to NA"))
   }
    
@@ -412,6 +412,9 @@ setMethod(
     verbose = FALSE
 ) {
 
+  if (is.null(t)) {
+    t <- length(y)
+  }
 
   if (length(y) != length(t)) {
     stop(paste0("Vectors 'y' and 't' differ in length: ", length(y), ", ", length(t)))
@@ -424,17 +427,33 @@ setMethod(
   type_errors <- character(0)
 
   if (!is.numeric(y)) {
-    type_errors <- c(
-      type_errors,
-      "y vector must be of class 'numeric'."
+    
+    y <- tryCatch(
+      as.numeric(y),
+      error = function(e) {
+        type_errors <- c(
+          type_errors,
+          "Vector 'y' must be of class 'numeric'."
+        )
+        return(y)
+      }
     )
+
   }
 
   if (!is.numeric(t) && !inherits(t, "Date")) {
-    type_errors <- c(
-      type_errors,
-      "Time vector must be of class 'numeric' or 'Date'."
+    
+    t <- tryCatch(
+      as.numeric(t),
+      error = function(e) {
+        type_errors <- c(
+          type_errors,
+          "Time vector 't' must be of class 'numeric' or 'Date'."
+        )
+        return(y)
+      }
     )
+
   }
 
   if (isTRUE(verbose)) {
@@ -468,12 +487,9 @@ setMethod(
 
   if (incomplete_cases > 0) {
 
-    message(
-      paste0(
-        "There are ", incomplete_cases,
-        " incomplete rows in the specified time series."
-      )
-    )
+    if(isTRUE(verbose)) {
+      cat(paste0("There are ", incomplete_cases, " incomplete rows in the specified time series."))
+    }
 
     if (isTRUE(impute_missing_values)) {
 
@@ -503,19 +519,11 @@ setMethod(
       ]
 
       if (anyDuplicated(yt_df$t)) {
-        stop(
-            "Duplicate time points were found. Resolve duplicate times before imputing missing values."
-        )
+        stop("Duplicate time points were found. Resolve duplicate times before imputing missing values.")
       }
 
       if (sum(!is.na(yt_df$y)) < 2) {
-        stop(
-          paste(
-            "At least two non-missing y values are required",
-            "for interpolation."
-          ),
-          call. = FALSE
-        )
+        stop("At least two non-missing 'y' values are required for interpolation.", call. = FALSE)
       }
 
       yt_df$y <- na.approx(

@@ -53,6 +53,11 @@ The user must state how many time units (from start) are included.
 See \code{\link{exponential_growth}} for further details of the estimation.
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/exponential-growth.html}{Exponential growth model page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \value{
 object of class \code{\link{growthmodels-class}}
 }

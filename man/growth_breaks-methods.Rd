@@ -19,4 +19,9 @@ For details, see \code{\link{breaks_growth}}.
 Thomas Wieland
 }
 
+\note{
+  See the \href{https://geowieland.github.io/swash_official/breakpoints.html}{Detecting breakpoints in time series page} in the
+  \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+}
+
 \keyword{methods}

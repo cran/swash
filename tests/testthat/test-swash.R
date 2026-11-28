@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.0.1
-# Last update: 2026-10-31 11:38
+# Version:     1.0.3
+# Last update: 2026-11-28 13:29
 # Copyright (c) 2026 Thomas Wieland
 #-------------------------------------------------------------------------------
 
@@ -427,6 +427,19 @@ test_that("#4 Testing nbmatrix spatial statistics", {
       pal = c("blue", "red")
     )
   )
+  
+  
+  # Local Moran's I
+  Corona_SpatialStatistics <- moran_local(
+    Corona_SpatialStatistics,
+    verbose = TRUE
+  )
+  
+  # Summary
+  expect_no_error(
+    summary(Corona_SpatialStatistics)
+  )
+  
   
 })
 # Warnings are irrelevant
