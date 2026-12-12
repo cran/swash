@@ -54,7 +54,7 @@ Methods for function \code{plot} for different S4 classes:
     lwd_cases = 1,
     xlab_cases = "Time", 
     ylab_cases = "Infections",
-    main_cases = "Daily infections",
+    main_cases = "New infections",
     xlab_cum = "Cases",
     ylab_cum = "Regions",
     main_cum = "Cumulative infections per region",

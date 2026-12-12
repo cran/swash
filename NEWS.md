@@ -1,3 +1,15 @@
+# swash 3.1.1
+
+## Bugfixes
+- Fixed bug with respect to dealing with regions without cases in the `swash_backwash()` function
+- Explicit check for `NA` values in `load_infections_paneldata()` with warning message
+- Explicit check for `NA` values in `swash_backwash()` with error message
+
+## Other
+- Additional method `NA_to_zero(infpan)`
+- Corrections and extensions in the reference manual
+
+
 # swash 3.1.0
 
 ## New features

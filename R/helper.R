@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.2.1
-# Last update: 2026-11-22 14:30
+# Version:     1.2.2
+# Last update: 2026-12-12 12:22
 # Copyright (c) 2025-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -309,13 +309,31 @@ as_balanced <-
 .check_negative <- function(y) {
  
   if(any(y < 0, na.rm = TRUE)) {
-    warning(paste0("Data contains ", length(y[y < 0]), " negative values which are set to NA"))
+    warning(paste0("Data contains ", length(y[y < 0]), " negative values which are set to NA"), call. = FALSE)
   }
    
   y[y < 0] <- NA
   
   invisible(y)
   
+}
+
+.check_NA <- function(y) {
+  
+  length_y <- length(y)
+  
+  NAs <- 0
+  
+  if(any(is.na(y))) {
+    
+    NAs <- length(y[is.na(y)])
+    NAs_share <- NAs/length_y*100
+    
+    warning(paste0("Data contains ", NAs, " NA values (", round(NAs_share,2), "%)"), call. = FALSE)
+    
+  }
+  
+  invisible(NAs)
 }
 
 

@@ -56,7 +56,7 @@ Thomas Wieland
 
 \seealso{
 \code{\link{infpan-class}}, \code{\link{load_infections_paneldata}}, \code{\link{calculate_rollsum}},
-\code{\link{calculate_Rt}}, \code{\link{calculate_cum}}, \code{\link{calculate_incidence}}
+\code{\link{calculate_Rt}}, \code{\link{calculate_cum}}, \code{\link{calculate_incidence}}, \code{\link{NA_to_zero}}
 }
 
 \examples{

@@ -52,6 +52,8 @@ Objects can be created by importing infections panel data using the function \co
     \item{add_geodata}{\code{signature(object = "infpan")}: Adds geodata (\code{sf} object) to the \code{infpan} object. }
     \item{plot_map}{\code{signature(object = "infpan")}: Plots a map from an \code{infpan} object which displays the attribute specified. }
     \item{spatial_statistic}{\code{signature(object = "infpan")}: Calculates a spatial statistic from a specified attribute in an \code{infpan} object. Returns \code{nbmatrix} instance. }
+    \item{impute_missing_values}{\code{signature(object = "infpan")}: Imputes missing values in cases column via linear imputation }
+    \item{NA_to_zero}{\code{signature(object = "infpan")}: Replaces missing values in cases column with zero }
 	 }
 }
 

@@ -33,7 +33,7 @@ From an \code{infpan} object, the user may utilize the following built-in analys
 
 \itemize{
     \item{\emph{Swash-Backwash Model of the Single Epidemic Wave}, including further analysis towards bootstrap-based inference and country comparison as well as visualization}
-    \item{\emph{Growth Analysis} with \emph{logistic} and \emph{exponential growth models} for cumulative or new (e.g., daily, weekly) infections, 
+    \item{\emph{Growth Analysis} with \emph{logistic}, \emph{exponential} and \emph{generalized growth models} for cumulative or new (e.g., daily, weekly) infections, 
     including visualization}
     \item{\emph{Breakpoints analysis} using the \emph{Bai-Perron algorithm} implemented in \code{strucchange::breakpoints}, 
     including visualization}
@@ -68,7 +68,7 @@ This makes it possible to check whether the spatial spread velocity of a communi
 the result is an object of class \code{countries}. To calculate the SBM model based on an \code{infpan} object, use the corresponding method \code{swash(infpan)}.
 
 The library allows for estimating growth models based on time series of infections. 
-Logistic and exponential growth models (see, e.g., Chowell et al. 2014, 2015, Pell et al. 2018, Wieland 2020a, 2020b) 
+Logistic, exponential and generalized growth models (see, e.g., Chowell et al. 2014, 2015, Pell et al. 2018, Viboud et al. 2016, Wieland 2020a, 2020b) 
 as well as Hawkes process models (see, e.g. Rizoiu et al. 2018) are provided.
 Logistic and exponential growth models are estimated via OLS (Ordinary Least Squares) and/or NLS (Nonlinear least squares).
 All model estimations include the calculation of goodness-of-fit metrics (e.g., \eqn{R^2}, \eqn{RMSE}, \eqn{MAE}, \eqn{MAPE}).
@@ -161,6 +161,10 @@ Spatial growth rate of emerging SARS-CoV-2 lineages in England, September 2020‚Ä
 Viboud C, Bj√∏rnstad ON, Smith DL, Simonsen L, Miller MA, Grenfell BT (2006) 
 Synchrony, Waves, and Spatial Hierarchies in the Spread of Influenza. 
 \emph{Science} 312, 447-451. \doi{https://doi.org/10.1126/science.1125237}
+
+Viboud C, Simonsen L, Chowell G (2016)
+A generalized-growth model to characterize the early ascending phase of infectious disease outbreaks.
+\emph{Epidemics} 16, 25-35. \doi{http://dx.doi.org/10.1016/j.epidem.2016.01.002}
 
 Wieland T (2020a) 
 Flatten the Curve! Modeling SARS-CoV-2/COVID-19 Growth in Germany at the County Level. 

@@ -74,7 +74,7 @@ BE: \url{https://epistat.sciensano.be/Data/COVID19BE_MORT.csv} (accessed 2022-06
 
 BG: \url{https://www.nsi.bg/sites/default/files/files/data/table/COVID_2020_2021_EN.xls} (accessed 2022-06-29)
 
-CH: \url{https://www.covid19.admin.ch/api/data/20220621-t6j901v4/downloads/sources-csv.zip} (accessed 2022-06-21)
+CH: https://www.covid19.admin.ch/api/data/20220621-t6j901v4/downloads/sources-csv.zip (accessed 2022-06-21)
 
 CY: \url{https://covid19.who.int/region/euro/country/cy} (accessed 2022-06-30)
 
@@ -112,11 +112,11 @@ LU: https://covid19.public.lu/fr/graph.html (accessed 2022-06-27)
 
 MT: \url{https://covid19.who.int/table} (accessed 2022-07-01)
 
-NL: \url{https://data.rivm.nl/covid-19/COVID-19_aantallen_gemeente_per_dag.csv} (accessed 2022-06-27)
+NL: https://data.rivm.nl/covid-19/COVID-19_aantallen_gemeente_per_dag.csv (accessed 2022-06-27)
 
 NO: https://www.fhi.no/contentassets/8a971e7b0a3c4a06bdbf381ab52e6157/vedlegg/2022/ukerapport-uke-20-16.05---22.05.22.pdf (accessed 2022-07-07)
 
-PL: \url{https://www.gov.pl/web/koronawirus/wykaz-zarazen-koronawirusem-sars-cov-2} (accessed 2022-06-23)
+PL: https://www.gov.pl/web/koronawirus/wykaz-zarazen-koronawirusem-sars-cov-2 (accessed 2022-06-23)
 
 PT: https://github.com/dssg-pt/covid19pt-data/blob/master/data.csv (accessed 2022-06-29)
 

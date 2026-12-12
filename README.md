@@ -50,7 +50,7 @@ Thomas Wieland [ORCID](https://orcid.org/0000-0001-5168-9846) [EMail](mailto:geo
 
 If you use this software, please cite:
 
-Wieland, T. (2026). swash: Health Geography Toolbox for Model-Based Analysis of Infections Panel Data (Version 3.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18652150
+Wieland, T. (2026). swash: Health Geography Toolbox for Model-Based Analysis of Infections Panel Data (Version 3.1.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18652150
 
 
 ## Installation
@@ -85,8 +85,8 @@ In order to use all functionalities, the user should import her/his infections p
 
 When applied to `infpan` instances, the analysis functions return instances of specific classes 
 (e.g., `growthmodels` for phenomenological growth models, or `sbm` for the Swash-Backwash Model).
-`infpan` objects and all objects resulting from the functions mentioned above have summary() and plot() methods.
-All mentioned functions may be used stand-alone as well (e.g., ).
+`infpan` objects and all objects resulting from the functions mentioned above have `summary()` and `plot()` methods.
+All mentioned functions may be used stand-alone as well (e.g., `exponential_growth()`, or `swash_backwash()`).
 Every change (e.g., the calculation of a new indicator) within an object is tracked with a timestamp.
 
 
@@ -257,6 +257,10 @@ Using Hawkes Processes to model imported and local malaria cases in near-elimina
 Viboud C, Bjørnstad ON, Smith DL, Simonsen L, Miller MA, Grenfell BT (2006) 
 Synchrony, waves, and spatial hierarchies in the spread of influenza. 
 *Science*, 312, 447–451. [10.1126/science.1125237](https://doi.org/10.1126/science.1125237)
+
+Viboud C, Simonsen L, Chowell G (2016)
+A generalized-growth model to characterize the early ascending phase of infectious disease outbreaks.
+*Epidemics* 16, 25-35. [10.1016/j.epidem.2016.01.002](http://dx.doi.org/10.1016/j.epidem.2016.01.002)
 
 Wieland T (2020) 
 Flatten the curve! Modeling SARS-CoV-2/COVID-19 growth in Germany at the county level. 

@@ -57,7 +57,7 @@ Note that the reporting date equals the date of SARS-CoV-2 testing.
 }
 
 \source{
-Federal Office of Public Health - FOPH (2023) COVID-19 Dashboard Source Data. \url{https://www.covid19.admin.ch/api/data/documentation} (retrieved 2023-06-28)
+Federal Office of Public Health - FOPH (2023) COVID-19 Dashboard Source Data. https://www.covid19.admin.ch/api/data/documentation (accessed 2023-06-28)
 }
 
 \references{

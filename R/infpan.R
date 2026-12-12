@@ -5,8 +5,8 @@
 # Author:      Thomas Wieland
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     2.1.0
-# Last update: 2026-11-28 09:35
+# Version:     2.1.1
+# Last update: 2026-12-12 12:22
 # Copyright (c) 2021-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -145,7 +145,7 @@ setMethod(
       
       if (isFALSE(overwrite)) {
         
-        warning(paste0("Effective reproduction number already included in column '", col_R_t, "' and overwrite is set to FALSE"), "\n")
+        warning(paste0("Effective reproduction number already included in column '", col_R_t, "' and overwrite is set to FALSE"), call. = FALSE)
         
         return(invisible(object))
         
@@ -380,7 +380,7 @@ setMethod(
       
     } else {
       
-      warning(paste0("Infections panel data does not contain missing values. Cases column '", col_cases, "' was not changed"))
+      warning(paste0("Infections panel data does not contain missing values. Cases column '", col_cases, "' was not changed"), call. = FALSE)
       
       invisible(object)
       
@@ -388,6 +388,85 @@ setMethod(
     
   }
     
+)
+
+
+setGeneric(
+  "NA_to_zero", 
+  function(
+    object,
+    verbose = FALSE
+  ) {
+    standardGeneric("NA_to_zero")
+  }
+)
+
+setMethod(
+  "NA_to_zero",
+  "infpan",
+  function(
+    object,
+    verbose = FALSE
+  ) {
+    
+    input_data <- object@input_data
+    
+    col_region <- object@index_col_names[1]
+    col_date <- object@index_col_names[2]
+    col_cases <- object@cases_col_name
+    
+    N <- object@data_statistics[1]
+    N_names <- levels(as.factor(input_data[[col_region]]))
+    
+    TP <- object@data_statistics[2]
+    
+    nrow_input_data <- nrow(input_data)
+    nrow_input_data_missing <- nrow(input_data[(is.na(input_data[[col_cases]]) | is.infinite(input_data[[col_cases]])),])
+    
+    if (nrow_input_data_missing > 0) {
+      
+      if (isTRUE(verbose)) {
+        cat(paste0("Setting NA values in column '", col_cases, "' to 0 ... "))
+      }
+      
+      input_data[is.na(input_data[[col_cases]]),][[col_cases]] <- 0
+      
+      infpan_object <- 
+        new(
+          "infpan", 
+          input_data = input_data,
+          data_statistics = object@data_statistics,
+          index_col_names = object@index_col_names,
+          cases_col_name = object@cases_col_name,
+          other_cols = object@other_cols,
+          time_format = object@time_format,
+          time_unit = object@time_unit,
+          geodata = object@geodata,
+          timestamp = object@timestamp
+        )
+      
+      infpan_object <- add_timestamp(
+        infpan_object,
+        function_or_method = "NA_to_zero(infpan)",
+        process = paste0("Set NA values in column '", col_cases, "' to 0")
+      )
+      
+      if (isTRUE(verbose)) {
+        cat("OK", "\n")
+      }
+      
+      invisible(infpan_object)
+      
+    } else {
+      
+      warning(paste0("Infections panel data does not contain missing values. Cases column '", col_cases, "' was not changed"), call. = FALSE)
+      
+      invisible(object)
+      
+    }
+    
+  }
+  
 )
 
 
@@ -429,7 +508,7 @@ setMethod(
       
       if (isFALSE(overwrite)) {
         
-        warning(paste0("Rolling mean already included in column '", col_rollmean, "' and overwrite is set to FALSE"), "\n")
+        warning(paste0("Rolling mean already included in column '", col_rollmean, "' and overwrite is set to FALSE"), call. = FALSE)
         
         return(invisible(object))
         
@@ -520,7 +599,7 @@ setMethod(
         )
         
       } else {
-      warning(paste0("Rolling sums can not be computed for region ", N_names[i], " with a rolling window of k = ", k))
+      warning(paste0("Rolling sums can not be computed for region ", N_names[i], " with a rolling window of k = ", k), call. = FALSE)
     }
 
     }
@@ -605,7 +684,7 @@ setMethod(
       
       if (isFALSE(overwrite)) {
         
-        warning(paste0("Rolling sum already included in column '", col_rollsum, "' and overwrite is set to FALSE"), "\n")
+        warning(paste0("Rolling sum already included in column '", col_rollsum, "' and overwrite is set to FALSE"), call. = FALSE)
         
         return(invisible(object))
         
@@ -696,7 +775,7 @@ setMethod(
         )
         
       } else {
-        warning(paste0("Rolling sums can not be computed for region ", N_names[i], " with a rolling window of k = ", k))
+        warning(paste0("Rolling sums can not be computed for region ", N_names[i], " with a rolling window of k = ", k), call. = FALSE)
       }
       
 
@@ -776,7 +855,7 @@ setMethod(
       
       if (isFALSE(overwrite)) {
         
-        warning(paste0("Cumulative infections already included in column '", col_cum_cases, "' and overwrite is set to FALSE"), "\n")
+        warning(paste0("Cumulative infections already included in column '", col_cum_cases, "' and overwrite is set to FALSE"), call. = FALSE)
         
         return(invisible(object))
         
@@ -927,7 +1006,7 @@ setMethod(
       
       if (isFALSE(overwrite)) {
         
-        warning(paste0("Incidence already included in column '", col_incidence, "' and overwrite is set to FALSE"), "\n")
+        warning(paste0("Incidence already included in column '", col_incidence, "' and overwrite is set to FALSE"), call. = FALSE)
         
         return(invisible(object))
         
@@ -952,7 +1031,7 @@ setMethod(
       if (use_column %in% permitted_other_numerator_cols) {
         col_numerator <- other_cols[[use_column]]
       } else {
-        warning(paste0("Column identifier '", use_column, "' is unknown. Permitted identifier for other columns in incidence calculation are: ", paste(permitted_other_numerator_cols, collapse = ", "), "."), "\n")
+        warning(paste0("Column identifier '", use_column, "' is unknown. Permitted identifier for other columns in incidence calculation are: ", paste(permitted_other_numerator_cols, collapse = ", "), "."), call. = FALSE)
       }
       
     }
@@ -1411,7 +1490,7 @@ setMethod(
         
       } else {
         
-        warning(paste0("No cases for region ", N_names[i], ". No exponential growth model built."))
+        warning(paste0("No cases for region ", N_names[i], ". No exponential growth model built."), call. = FALSE)
         
         results[i,1] <- N_names[i]
         results[i,2:15] <- NA
@@ -1595,7 +1674,7 @@ setMethod(
         
       } else {
         
-        warning(paste0("No cases for region ", N_names[i], ". No generalized growth model built."))
+        warning(paste0("No cases for region ", N_names[i], ". No generalized growth model built."), call. = FALSE)
         
         results[i,1] <- N_names[i]
         results[i,2:14] <- NA
@@ -1780,7 +1859,7 @@ setMethod(
         
       } else {
         
-        warning(paste0("No cases for region ", N_names[i], ". No breaking points model built."))
+        warning(paste0("No cases for region ", N_names[i], ". No breaking points model built."), call. = FALSE)
         
         results[i,1] <- N_names[i]
         results[i,2:21] <- NA
@@ -1939,7 +2018,7 @@ setMethod(
         
       } else {
         
-        warning(paste0("No cases for region ", N_names[i], ". No Hawkes growth model built."))
+        warning(paste0("No cases for region ", N_names[i], ". No Hawkes growth model built."), call. = FALSE)
         
         results[i,1] <- N_names[i]
         results[i,2] <- NA
@@ -2486,6 +2565,9 @@ load_infections_paneldata <-
     data[[col_cases]] <- 
       .check_negative(data[[col_cases]])
     
+    NAs <- 
+      .check_NA(data[[col_cases]])
+    
     data_check_balanced <- 
       is_balanced(
         data,
@@ -2518,7 +2600,7 @@ load_infections_paneldata <-
         if (name %in% permitted_other_cols) {
           other_cols <- c(other_cols, name)
         } else {
-          warning(paste0("Column identifier '", name, "' is unknown. Permitted identifier for other columns are: ", paste(permitted_other_cols, collapse = ", "), "."), "\n")
+          warning(paste0("Column identifier '", name, "' is unknown. Permitted identifier for other columns are: ", paste(permitted_other_cols, collapse = ", "), "."), call. = FALSE)
         }
       }
       

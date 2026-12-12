@@ -31,6 +31,7 @@ exportMethods(
   "impute_missing_values",
   "moran",
   "moran_local",
+  "NA_to_zero",
   "nbstat",
   "plot",
   "plot_map",

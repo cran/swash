@@ -5,8 +5,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     2.0.2
-# Last update: 2026-10-28 20:41
+# Version:     2.0.3
+# Last update: 2026-12-12 12:21
 # Copyright (c) 2022-2026 Thomas Wieland
 #---------------------------------------------------------------
 
@@ -110,7 +110,7 @@ setMethod(
     lwd_cases = 1,
     xlab_cases = "Time", 
     ylab_cases = "Infections",
-    main_cases = "Daily infections",
+    main_cases = "New infections",
     xlab_cum = "Cases",
     ylab_cum = "Regions",
     main_cum = "Cumulative infections per region",
@@ -788,8 +788,16 @@ swash_backwash <-
         cat("OK", "\n")
       }
       
+      
       data[[col_cases]] <- 
         .check_negative(data[[col_cases]])
+      
+      NAs <- 
+        .check_NA(data[[col_cases]])
+      if(NAs > 0) {
+        stop(paste0("Data contains ", NAs, " NA values. Consider replacing by zero or imputing missing values."), call. = FALSE)
+      }
+
       
       data_check_balanced <- 
         is_balanced(
@@ -805,7 +813,7 @@ swash_backwash <-
     
     # infpan object:
     if (!is.null(infpan)) {
-      
+
       if (isTRUE(verbose)) {
         cat("Loading infections panel data object ... ")
       }
@@ -827,6 +835,15 @@ swash_backwash <-
       
       if (isTRUE(verbose)) {
         cat("OK", "\n")
+      }
+      
+      data[[col_cases]] <- 
+        .check_negative(data[[col_cases]])
+      
+      NAs <- 
+        .check_NA(data[[col_cases]])
+      if(NAs > 0) {
+        stop(paste0("Data contains ", NAs, " NA values. Consider replacing by zero or imputing missing values."), call. = FALSE)
       }
       
     }
@@ -860,7 +877,7 @@ swash_backwash <-
     
     if(regions_without_cases_count > 0) {
       
-      data <- data[!data[[col_region]] %in% regions_without_cases]
+      data <- data[!data[[col_region]] %in% regions_without_cases,]
       
       N <- nlevels(as.factor(data[[col_region]]))
       N_names <- levels(as.factor(data[[col_region]]))
@@ -875,13 +892,13 @@ swash_backwash <-
     }
     
     if(regions_without_cases_count > 0) { 
-      warning(paste0(regions_without_cases_count, " regions without any infection cases were removed from the infections panel data."))
+      warning(paste0(regions_without_cases_count, " regions without any infection cases were removed from the infections panel data."), call. = FALSE)
       }
     
     message(paste0("Infections panel data include ", N, " regions in column '", col_region, "' and ", TP, " time points in column '", col_date, "', with cases in column '", col_cases, "'. "))
     
     if (!isTRUE(data_balanced)) {
-      warning("The data is not balanced.")
+      warning("The data is not balanced.", call. = FALSE)
     }
       
     

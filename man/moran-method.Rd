@@ -23,9 +23,10 @@ which is internally used for the calculation.
 }
 
 \note{
-  See the \href{https://geowieland.github.io/swash_official/autocorrelation-cluster.html}{Statistics for spatial autocorrelation and clusters page} in the
+  See the \href{https://geowieland.github.io/swash_official/autocorrelation-cluster-global.html}{Global statistics for spatial autocorrelation and clusters page} in the
   \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
 }
+
 
 \author{
 Thomas Wieland
